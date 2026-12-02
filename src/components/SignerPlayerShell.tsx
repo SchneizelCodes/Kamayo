@@ -7,6 +7,7 @@ import { MATERIAL_FRAME } from '../materials';
 export interface SignerPlayerShellProps {
   title: string;
   src?: string | null;
+  webmSrc?: string;
   poster?: string;
   captionsText?: string;
   framingNote?: string;
@@ -27,6 +28,7 @@ const SPEEDS = [0.5, 0.75, 1] as const;
 export function SignerPlayerShell({
   title,
   src = null,
+  webmSrc,
   poster,
   captionsText,
   framingNote = 'Full upper body, face, and hands remain visible. Video stays unmirrored.',
@@ -42,16 +44,28 @@ export function SignerPlayerShell({
   const [showCaptions, setShowCaptions] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [mediaError, setMediaError] = useState(false);
+  const [usingWebm, setUsingWebm] = useState(false);
 
   const localPreview = isContributedMedia || isLocalReviewPreview;
   const playable = Boolean((isApprovedMedia || localPreview) && src && !mediaError);
 
   useEffect(() => {
     setMediaError(false);
+    setUsingWebm(false);
     setPlaying(false);
     setSpeed(1);
     setLoop(false);
   }, [src]);
+
+  const recoverPlayback = () => {
+    setPlaying(false);
+    if (webmSrc && !usingWebm) setUsingWebm(true);
+    else setMediaError(true);
+  };
+
+  useEffect(() => {
+    if (usingWebm) void videoRef.current?.play().catch(() => setMediaError(true));
+  }, [usingWebm]);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -64,7 +78,7 @@ export function SignerPlayerShell({
     const v = videoRef.current;
     if (!v || !playable) return;
     if (v.paused) {
-      void v.play().catch(() => setMediaError(true));
+      void v.play().catch(recoverPlayback);
     } else {
       v.pause();
     }
@@ -74,7 +88,7 @@ export function SignerPlayerShell({
     const v = videoRef.current;
     if (!v || !playable) return;
     v.currentTime = 0;
-    void v.play().catch(() => setMediaError(true));
+    void v.play().catch(recoverPlayback);
   };
 
   return (
@@ -83,25 +97,25 @@ export function SignerPlayerShell({
       <div className="signer-stage">
         {playable ? (
           <video
+            key={usingWebm ? 'webm' : 'primary'}
             ref={videoRef}
-            src={src!}
+            src={usingWebm ? webmSrc : webmSrc ? undefined : src!}
             poster={poster}
             width={localPreview ? MATERIAL_FRAME.width : undefined}
             height={localPreview ? MATERIAL_FRAME.height : undefined}
             muted
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             onLoadedMetadata={event => { event.currentTarget.muted = true; }}
             onVolumeChange={event => { if (!event.currentTarget.muted) event.currentTarget.muted = true; }}
             onPlay={() => { setPlaying(true); if (isApprovedMedia && !localPreview) onViewed?.(); }}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}
-            onError={() => {
-              setPlaying(false);
-              setMediaError(true);
-            }}
-          />
+            onError={recoverPlayback}
+          >
+            {webmSrc && !usingWebm && <><source src={src!} type="video/mp4"/><source src={webmSrc} type="video/webm"/></>}
+          </video>
         ) : (
           <div className="signer-placeholder" role="status">
             <span className="signer-placeholder-icon" aria-hidden="true">
@@ -121,7 +135,7 @@ export function SignerPlayerShell({
               <button
                 type="button"
                 className="secondary-button"
-                onClick={() => setMediaError(false)}
+                onClick={() => { setUsingWebm(false); setMediaError(false); }}
               >
                 <RefreshCw size={15} />
                 Retry video

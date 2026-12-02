@@ -1,6 +1,4 @@
-import path from 'node:path';
-import { getContributedMedia, MATERIAL_MEDIA_VERSION } from '../../../../materials';
-import { serveMaterial } from '../../../../server/serveMaterial';
+import { getContributedMedia, getWebClip } from '../../../../materials';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -11,8 +9,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   const asset = getContributedMedia(id);
   if (!asset) return new Response(null, { status: 404 });
   const poster = new URL(request.url).searchParams.get('image') === 'poster';
-  // Both paths come exclusively from the fixed manifest, never a user-supplied filesystem path.
-  // Serve only silent, signer-focused derivatives; never fall back to an audible original.
-  const filename = path.join(process.cwd(), '.local', 'materials-review', MATERIAL_MEDIA_VERSION, `${asset.id}.${poster ? 'jpg' : 'mp4'}`);
-  return serveMaterial(request, filename, poster ? 'image/jpeg' : 'video/mp4');
+  const media = getWebClip(asset.id);
+  if (!media) return new Response('Demonstration assets were not prepared during the build.', { status: 503 });
+  const format = new URL(request.url).searchParams.get('format');
+  const target = poster ? media.poster : format === 'webm' ? media.webm : media.mp4;
+  return Response.redirect(new URL(target, request.url), 307);
 }

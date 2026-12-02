@@ -9,11 +9,12 @@ import { curriculum, curriculumLevels } from '../src/curriculum';
 import { getLevelState, initialProgress } from '../src/learning';
 import { GET as getVideo } from '../src/app/api/materials/[id]/route';
 import { GET as getImage } from '../src/app/api/context-images/[id]/route';
+import { materialVideoUrl, materialPosterUrl } from '../src/materials';
 
 describe('available media is visible in the learner interface', () => {
   it('shows supplied dictionary clips by default instead of hiding them in a development collection', () => {
     const html = renderToStaticMarkup(React.createElement(SignDictionary));
-    expect(html).toContain('/api/materials/hello?image=poster');
+    expect(html).toContain(materialPosterUrl('hello'));
     expect(html).toContain('dictionary-card');
     expect(html).not.toContain('plan your next lesson');
   });
@@ -34,8 +35,8 @@ describe('available media is visible in the learner interface', () => {
   it('renders the greeting video and relevant context images inside a lesson', () => {
     const html = renderToStaticMarkup(React.createElement(LessonMaterials, { concepts: ['hello', 'friend'], mediaIds: ['hello'] }));
     expect(html).toContain('<video');
-    expect(html).toContain('/api/materials/hello');
-    expect(html).toContain('/api/context-images/friend');
+    expect(html).toContain(materialVideoUrl('hello'));
+    expect(html).toContain(contextImageUrl('friend'));
   });
 });
 
@@ -66,17 +67,16 @@ describe('media routes serve manifest assets in built apps', () => {
     vi.stubEnv('NODE_ENV', 'production');
     try {
       const response = await getVideo(new Request('http://localhost/api/materials/hello', { headers: { range: 'bytes=0-15' } }), { params: Promise.resolve({ id: 'hello' }) });
-      expect(response.status).toBe(206);
-      expect(response.headers.get('content-type')).toBe('video/mp4');
-      expect((await response.arrayBuffer()).byteLength).toBe(16);
+      expect(response.status).toBe(307);
+      expect(response.headers.get('location')).toBe(`http://localhost${materialVideoUrl('hello')}`);
       expect((await getVideo(new Request('http://localhost/api/materials/missing'), { params: Promise.resolve({ id: '../private' }) })).status).toBe(404);
     } finally { vi.unstubAllEnvs(); }
   });
   it('resolves corrected image IDs to real JPEG files without accepting paths', async () => {
     for (const id of ['family-relationships', 'week-calendar', 'water']) {
       const response = await getImage(new Request(`http://localhost/api/context-images/${id}`, { headers: { range: 'bytes=0-2' } }), { params: Promise.resolve({ id }) });
-      expect(response.status).toBe(206);
-      expect([...new Uint8Array(await response.arrayBuffer())]).toEqual([255, 216, 255]);
+      expect(response.status).toBe(307);
+      expect(response.headers.get('location')).toMatch(new RegExp(`/context-${id}\\.[a-f0-9]{16}\\.webp$`));
     }
     expect((await getImage(new Request('http://localhost/api/context-images/missing'), { params: Promise.resolve({ id: '../private' }) })).status).toBe(404);
   });

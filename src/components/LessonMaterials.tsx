@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Image as ImageIcon, Video } from 'lucide-react';
 import { getContextImages, contextImageUrl } from '../contextImages';
-import { contributedMedia, materialVideoUrl, materialPosterUrl, MATERIAL_FRAME, type ContributedMedia } from '../materials';
+import { contributedMedia, materialVideoUrl, materialWebmUrl, materialPosterUrl, MATERIAL_FRAME, type ContributedMedia } from '../materials';
 import { SignerPlayerShell } from './SignerPlayerShell';
 
 function ClipReference({ clip }: { clip: ContributedMedia }) {
@@ -31,7 +31,7 @@ export function LessonMaterials({ concepts, mediaIds = [] }: { concepts: string[
     </div>
     {clip && view !== 'context' && <>
       {videos.length > 1 && <label className="lesson-media-select">Choose a clip<select value={clip.id} onChange={e => setActive(e.target.value)}>{videos.map(media => <option key={media.id} value={media.id}>{media.title}</option>)}</select></label>}
-      {view === 'video' ? <SignerPlayerShell key={clip.id} title={`${clip.title} practice video`} src={materialVideoUrl(clip.id)} poster={materialPosterUrl(clip.id)} isContributedMedia movementSteps={clip.movementSteps}/> : <ClipReference key={clip.id} clip={clip}/>}
+      {view === 'video' ? <SignerPlayerShell key={clip.id} title={`${clip.title} practice video`} src={materialVideoUrl(clip.id)} webmSrc={materialWebmUrl(clip.id)} poster={materialPosterUrl(clip.id)} isContributedMedia movementSteps={clip.movementSteps}/> : <ClipReference key={clip.id} clip={clip}/>}
       {clip.note && <p className="muted-small">{clip.note}</p>}
     </>}
     {view === 'context' && artwork && <figure className="lesson-context-figure"><img src={contextImageUrl(artwork.id)!} alt={artwork.alt}/><figcaption>{artwork.title} · Meaning and context illustration, not a signing demonstration.</figcaption></figure>}

@@ -1,5 +1,17 @@
 # Kamayo implementation handoff
 
+## 2026-12-03 - deployment media repair (supersedes local-cache serving below)
+
+Live `/api/materials/hello?v=signer-v2` returned 404: the previous server route depended on an ignored `.local` cache absent from Vercel builds. This was a deployment packaging failure, unrelated to learner sign-in or a database. Guest access stays unchanged.
+
+`predev` and `prebuild` now run `scripts/prepare-web-media.mjs`. The pinned `ffmpeg-static@5.2.0` encoder produces 20 silent, cropped 720×960 H.264 MP4 / VP9 WebM / WebP poster sets and 43 resized WebP context pictures. Content-hashed static files are generated in ignored `public/media/signs/signer-v3/`; `src/generatedWebMedia.json` is the tracked URL manifest. Original Materials files are needed at build time, not runtime. Fixed-ID APIs redirect to static files and reject unknown IDs. Failed encodes cannot become completed cache entries. Do not restore the old cache-dependent route.
+
+Following the verified Tindero promo-video pattern, the player prefers MP4 with WebM fallback, reserves its canvas, uses a WebP poster and `preload="none"`. Explicit recovery handles failed MP4 playback. Both files contain no audio tracks; muted playback remains enforced. Existing clip-specific observations and FSL review labels are preserved.
+
+Validation: 34 tests and the production build pass. Headless Edge verifies 12 dictionary/lesson viewport combinations, actual playback, stable bounds, 20 clip/poster pairs, poster failure/retry, and MP4 failure→WebM recovery. The built app passes with `.local/materials-review` temporarily absent and restored afterward. All 40 generated video streams decode with no errors and no audio tracks, with matching durations and 720×960 dimensions; combined video size is 23.32 MB. Evidence: `.local/signer-presentation-qa/VERIFICATION.json`, `.local/web-media-verification.json`, `.local/deployment-build.log`. Reproduce with `node scripts/verify-signer-presentation.cjs <url>` and `python scripts/verify-web-media.py` (the latter uses the local Studio FFmpeg tools).
+
+Publishing remains outstanding: Vercel CLI reports expired hosting authorization. This does not require an app login or database. No commit, push, deployment or original-recording upload was performed in this batch. Verify the live site again after an authorized deployment; local success does not establish live success.
+
 ## 2026-12-03 - stable, silent signer-focused playback and movement notes
 
 Supersedes the full-frame, audible 720x1280 previews below. All 20 contributed clips now have silent H.264 720x960 derivatives and matching posters under ignored `.local/materials-review/signer-v2/`. Originals are preserved. `scripts/inspect-materials.mjs` removes reviewed unused headroom (480 source pixels normally; 320 for Good noon and 160 for Good afternoon to preserve raised fingers), retains the complete bottom and width, and pads to a shared 3:4 canvas. It maps video only (`-an`), validates dimensions/audio absence/duration, and takes each poster from the processed clip at a reviewed gesture timestamp. It uses per-file source/crop signatures for cache invalidation. Set `FFMPEG_PATH` and `FFPROBE_PATH` to a full installed build when regenerating, then run `node scripts/inspect-materials.mjs` from the repo root.

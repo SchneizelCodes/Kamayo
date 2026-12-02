@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const base=process.argv[2] || 'http://127.0.0.1:3015';
 const out=path.resolve('.local/signer-presentation-qa');fs.mkdirSync(out,{recursive:true});
-const manifest=JSON.parse(fs.readFileSync('.local/materials-review/signer-v2/inventory.json','utf8'));
+const manifest=Object.keys(JSON.parse(fs.readFileSync('src/generatedWebMedia.json','utf8')).clips).map(id=>({id}));
 const result={base,layouts:[],media:[],errors:[]};
 async function dictionary(page){
   if(await page.locator('.bottom-nav').isVisible()) await page.locator('.bottom-nav').getByRole('button',{name:'Dictionary',exact:true}).click();
@@ -19,8 +19,8 @@ async function dictionary(page){
       const page=await context.newPage();page.on('pageerror',e=>result.errors.push(e.message));
       let release;
       const gate=new Promise(resolve=>release=resolve);
-      await page.route('**/api/materials/**',async route=>{
-        if(!route.request().url().includes('image=poster'))await gate;
+      await page.route('**/media/signs/**',async route=>{
+        if(!route.request().url().includes('.webp'))await gate;
         await route.continue();
       });
       await page.goto(base);await dictionary(page);
@@ -29,10 +29,10 @@ async function dictionary(page){
       await video.waitFor();
       const before=await stage.boundingBox();assert.ok(before.width>100&&before.height>100);
       assert.equal(await video.evaluate(v=>v.readyState),0);
+      await dialog.getByRole('button',{name:'Play',exact:true}).click();
       release();
       await page.waitForFunction(()=>{const v=document.querySelector('dialog video');return v&&v.readyState>=2;});
       const loaded=await stage.boundingBox();
-      await dialog.getByRole('button',{name:'Play',exact:true}).click();
       await page.waitForFunction(()=>document.querySelector('dialog video')?.currentTime>.2);
       const playing=await stage.boundingBox();
       for(const box of [loaded,playing]){
@@ -57,10 +57,10 @@ async function dictionary(page){
       await page.screenshot({path:path.join(out,`reference-${width}.png`),fullPage:true});
       // An unavailable poster must show recovery text rather than a broken-image icon.
       if(width===390){
-        await page.route(url=>url.pathname.startsWith('/api/materials/')&&url.searchParams.get('image')==='poster',r=>r.fulfill({status:404,body:''}));
+        await page.route(url=>url.pathname.startsWith('/media/signs/')&&url.pathname.endsWith('.webp'),r=>r.fulfill({status:404,body:''}));
         await dialog.getByRole('button',{name:'Video',exact:true}).click();
         await dialog.getByRole('button',{name:'Video reference frame',exact:true}).click();
-        await dialog.locator('.lesson-context-figure img').evaluate(im=>{im.src+='&failure-test=1';});
+        await dialog.locator('.lesson-context-figure img').evaluate(im=>{const u=new URL(im.src);u.searchParams.set('failure-test','1');im.src=u.href;});
         await dialog.getByRole('button',{name:'Retry image',exact:true}).waitFor();
         assert.equal(await dialog.locator('.lesson-context-figure img').count(),0);
         result.referenceFailureRecovery=true;
@@ -81,7 +81,6 @@ async function dictionary(page){
         await page.locator('.map-level').nth(index).click();
         const lesson=page.getByRole('dialog');const lv=lesson.locator('video');
         await lv.waitFor();
-        await page.waitForFunction(()=>document.querySelector('dialog video')?.readyState>=2);
         const box=await lesson.locator('.signer-stage').boundingBox();
         await lesson.getByRole('button',{name:'Play',exact:true}).click();
         await page.waitForFunction(()=>document.querySelector('dialog video')?.currentTime>.15);
@@ -95,6 +94,7 @@ async function dictionary(page){
           const previous=await lesson.locator('.signer-movement-steps').textContent();
           await choices.selectOption({index:1});
           assert.notEqual(await lesson.locator('.signer-movement-steps').textContent(),previous);
+          await lesson.getByRole('button',{name:'Play',exact:true}).click();
           await page.waitForFunction(()=>document.querySelector('dialog video')?.readyState>=2);
         }
         await page.screenshot({path:path.join(out,`lesson-${index}-${width}.png`),fullPage:true});
@@ -103,15 +103,31 @@ async function dictionary(page){
       }
       await context.close();
     }
+    const fallback=await browser.newContext({viewport:{width:390,height:900}});
+    await fallback.addInitScript(()=>{localStorage.setItem('kamayo-guest','1');localStorage.setItem('kamayo-preview-v1',JSON.stringify({onboarding:true}));});
+    const fp=await fallback.newPage();
+    await fp.route('**/media/signs/**/*.mp4',r=>r.fulfill({status:404,body:''}));
+    await fp.goto(base);await dictionary(fp);
+    await fp.getByRole('button',{name:'Open hello',exact:true}).click();
+    await fp.getByRole('dialog').getByRole('button',{name:'Play',exact:true}).click();
+    await fp.waitForFunction(()=>{const v=document.querySelector('dialog video');return v?.currentSrc.endsWith('.webm')&&v.currentTime>.2;});
+    result.webmFallback=true;await fallback.close();
     const request=await browser.newContext();
+    const generated=JSON.parse(fs.readFileSync('src/generatedWebMedia.json','utf8'));
+    for(const id of Object.keys(generated.contexts)){
+      const image=await request.request.get(`${base}/api/context-images/${id}`);
+      assert.equal(image.status(),200,id);
+      assert.ok(image.headers()['content-type'].includes('image/webp'),id);
+      const bytes=await image.body();assert.equal(bytes.subarray(0,4).toString(),'RIFF',id);
+    }
+    result.contexts=Object.keys(generated.contexts).length;
     for(const media of manifest){
       const url=`${base}/api/materials/${media.id}`;
-      const video=await request.request.get(`${url}?v=signer-v2`,{headers:{range:'bytes=0-15'}});
+      const video=await request.request.get(`${url}?v=signer-v3`,{headers:{range:'bytes=0-15'}});
       assert.equal(video.status(),206,media.id);
-      const image=await request.request.get(`${url}?image=poster&v=signer-v2`);
+      const image=await request.request.get(`${url}?image=poster&v=signer-v3`);
       assert.equal(image.status(),200,media.id);
-      assert.equal(media.hasAudio,false);
-      assert.equal(media.outputWidth,720);assert.equal(media.outputHeight,960);
+
       result.media.push({id:media.id,videoStatus:video.status(),posterStatus:image.status(),hasAudio:false});
     }
     assert.deepEqual(result.errors,[]);

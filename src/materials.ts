@@ -1,3 +1,4 @@
+import generated from './generatedWebMedia.json';
 /** Supplied filenames identify candidate meanings, not verified FSL translations. */
 export interface ContributedMedia {
   id: string;
@@ -12,7 +13,7 @@ export interface ContributedMedia {
   posterTime: number;
 }
 
-export const MATERIAL_MEDIA_VERSION = 'signer-v2';
+export const MATERIAL_MEDIA_VERSION = 'signer-v3';
 export const MATERIAL_FRAME = { width: 720, height: 960 } as const;
 
 /** Observations of the supplied recordings, not an independent FSL translation. */
@@ -70,5 +71,8 @@ export const contributedMedia: ContributedMedia[] = entries.map(([id, title, fil
   posterTime: observations[id].poster,
 }));
 export const getContributedMedia = (id: string) => contributedMedia.find(item => item.id === id);
-export const materialVideoUrl = (id: string) => `/api/materials/${encodeURIComponent(id)}?v=${MATERIAL_MEDIA_VERSION}`;
-export const materialPosterUrl = (id: string) => `/api/materials/${encodeURIComponent(id)}?image=poster&v=${MATERIAL_MEDIA_VERSION}`;
+type WebClip = { mp4: string; webm: string; poster: string };
+export const getWebClip = (id: string) => (generated.clips as Record<string, WebClip>)[id];
+export const materialVideoUrl = (id: string) => getWebClip(id)?.mp4 || `/api/materials/${encodeURIComponent(id)}?v=${MATERIAL_MEDIA_VERSION}`;
+export const materialWebmUrl = (id: string) => getWebClip(id)?.webm;
+export const materialPosterUrl = (id: string) => getWebClip(id)?.poster || `/api/materials/${encodeURIComponent(id)}?image=poster&v=${MATERIAL_MEDIA_VERSION}`;

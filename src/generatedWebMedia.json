@@ -1,0 +1,150 @@
+{
+  "version": "signer-v3",
+  "clips": {
+    "hello": {
+      "mp4": "/media/signs/signer-v3/hello.14efbfb0458fc809.mp4",
+      "webm": "/media/signs/signer-v3/hello.14efbfb0458fc809.webm",
+      "poster": "/media/signs/signer-v3/hello.14efbfb0458fc809.webp"
+    },
+    "hi": {
+      "mp4": "/media/signs/signer-v3/hi.e065c37e99ff9c53.mp4",
+      "webm": "/media/signs/signer-v3/hi.e065c37e99ff9c53.webm",
+      "poster": "/media/signs/signer-v3/hi.e065c37e99ff9c53.webp"
+    },
+    "greetings": {
+      "mp4": "/media/signs/signer-v3/greetings.973d1d2e4afdcd5d.mp4",
+      "webm": "/media/signs/signer-v3/greetings.973d1d2e4afdcd5d.webm",
+      "poster": "/media/signs/signer-v3/greetings.973d1d2e4afdcd5d.webp"
+    },
+    "good-morning": {
+      "mp4": "/media/signs/signer-v3/good-morning.0b1721f6ec549290.mp4",
+      "webm": "/media/signs/signer-v3/good-morning.0b1721f6ec549290.webm",
+      "poster": "/media/signs/signer-v3/good-morning.0b1721f6ec549290.webp"
+    },
+    "good-noon": {
+      "mp4": "/media/signs/signer-v3/good-noon.28695d4f727460d8.mp4",
+      "webm": "/media/signs/signer-v3/good-noon.28695d4f727460d8.webm",
+      "poster": "/media/signs/signer-v3/good-noon.28695d4f727460d8.webp"
+    },
+    "good-afternoon": {
+      "mp4": "/media/signs/signer-v3/good-afternoon.4e6dc6d0f51364f9.mp4",
+      "webm": "/media/signs/signer-v3/good-afternoon.4e6dc6d0f51364f9.webm",
+      "poster": "/media/signs/signer-v3/good-afternoon.4e6dc6d0f51364f9.webp"
+    },
+    "good-evening": {
+      "mp4": "/media/signs/signer-v3/good-evening.b71946925233b4fe.mp4",
+      "webm": "/media/signs/signer-v3/good-evening.b71946925233b4fe.webm",
+      "poster": "/media/signs/signer-v3/good-evening.b71946925233b4fe.webp"
+    },
+    "good-night": {
+      "mp4": "/media/signs/signer-v3/good-night.1fcdc4c022d30cd1.mp4",
+      "webm": "/media/signs/signer-v3/good-night.1fcdc4c022d30cd1.webm",
+      "poster": "/media/signs/signer-v3/good-night.1fcdc4c022d30cd1.webp"
+    },
+    "how-are-you": {
+      "mp4": "/media/signs/signer-v3/how-are-you.84b2c8617d475f7e.mp4",
+      "webm": "/media/signs/signer-v3/how-are-you.84b2c8617d475f7e.webm",
+      "poster": "/media/signs/signer-v3/how-are-you.84b2c8617d475f7e.webp"
+    },
+    "im-fine": {
+      "mp4": "/media/signs/signer-v3/im-fine.2dd814756d016b45.mp4",
+      "webm": "/media/signs/signer-v3/im-fine.2dd814756d016b45.webm",
+      "poster": "/media/signs/signer-v3/im-fine.2dd814756d016b45.webp"
+    },
+    "nice-to-meet-you": {
+      "mp4": "/media/signs/signer-v3/nice-to-meet-you.59f17e3803e0653e.mp4",
+      "webm": "/media/signs/signer-v3/nice-to-meet-you.59f17e3803e0653e.webm",
+      "poster": "/media/signs/signer-v3/nice-to-meet-you.59f17e3803e0653e.webp"
+    },
+    "please": {
+      "mp4": "/media/signs/signer-v3/please.1a0c0ed08f2fcf7c.mp4",
+      "webm": "/media/signs/signer-v3/please.1a0c0ed08f2fcf7c.webm",
+      "poster": "/media/signs/signer-v3/please.1a0c0ed08f2fcf7c.webp"
+    },
+    "thank-you": {
+      "mp4": "/media/signs/signer-v3/thank-you.a2cf0352f3df59be.mp4",
+      "webm": "/media/signs/signer-v3/thank-you.a2cf0352f3df59be.webm",
+      "poster": "/media/signs/signer-v3/thank-you.a2cf0352f3df59be.webp"
+    },
+    "welcome": {
+      "mp4": "/media/signs/signer-v3/welcome.246f45126f12cc73.mp4",
+      "webm": "/media/signs/signer-v3/welcome.246f45126f12cc73.webm",
+      "poster": "/media/signs/signer-v3/welcome.246f45126f12cc73.webp"
+    },
+    "see-you-later": {
+      "mp4": "/media/signs/signer-v3/see-you-later.2e42047959711a72.mp4",
+      "webm": "/media/signs/signer-v3/see-you-later.2e42047959711a72.webm",
+      "poster": "/media/signs/signer-v3/see-you-later.2e42047959711a72.webp"
+    },
+    "see-you-soon": {
+      "mp4": "/media/signs/signer-v3/see-you-soon.3140e0e3a4d2aa55.mp4",
+      "webm": "/media/signs/signer-v3/see-you-soon.3140e0e3a4d2aa55.webm",
+      "poster": "/media/signs/signer-v3/see-you-soon.3140e0e3a4d2aa55.webp"
+    },
+    "see-you-tomorrow": {
+      "mp4": "/media/signs/signer-v3/see-you-tomorrow.41ad42ce0d178f8c.mp4",
+      "webm": "/media/signs/signer-v3/see-you-tomorrow.41ad42ce0d178f8c.webm",
+      "poster": "/media/signs/signer-v3/see-you-tomorrow.41ad42ce0d178f8c.webp"
+    },
+    "see-you-next-week": {
+      "mp4": "/media/signs/signer-v3/see-you-next-week.e314b02af90ada71.mp4",
+      "webm": "/media/signs/signer-v3/see-you-next-week.e314b02af90ada71.webm",
+      "poster": "/media/signs/signer-v3/see-you-next-week.e314b02af90ada71.webp"
+    },
+    "happy-birthday": {
+      "mp4": "/media/signs/signer-v3/happy-birthday.25b61fd806570293.mp4",
+      "webm": "/media/signs/signer-v3/happy-birthday.25b61fd806570293.webm",
+      "poster": "/media/signs/signer-v3/happy-birthday.25b61fd806570293.webp"
+    },
+    "happy-parents-day": {
+      "mp4": "/media/signs/signer-v3/happy-parents-day.175f575da6d3464f.mp4",
+      "webm": "/media/signs/signer-v3/happy-parents-day.175f575da6d3464f.webm",
+      "poster": "/media/signs/signer-v3/happy-parents-day.175f575da6d3464f.webp"
+    }
+  },
+  "contexts": {
+    "family-relationships": "/media/signs/signer-v3/context-family-relationships.22a1cdbf2d3ea590.webp",
+    "appointment-calendar": "/media/signs/signer-v3/context-appointment-calendar.ef0be7c0c3983862.webp",
+    "bag": "/media/signs/signer-v3/context-bag.2daaa37c92ef1349.webp",
+    "birthday": "/media/signs/signer-v3/context-birthday.4965983fb7170a51.webp",
+    "book": "/media/signs/signer-v3/context-book.ef10ca10580067fa.webp",
+    "choice-comparison": "/media/signs/signer-v3/context-choice-comparison.65ed828ac435e1b1.webp",
+    "classmate": "/media/signs/signer-v3/context-classmate.809a40291b1c8a23.webp",
+    "clock-time": "/media/signs/signer-v3/context-clock-time.de50239abc667725.webp",
+    "colors": "/media/signs/signer-v3/context-colors.f8cd7f8766d07260.webp",
+    "community-event": "/media/signs/signer-v3/context-community-event.c3e10e6154d9f809.webp",
+    "community-map": "/media/signs/signer-v3/context-community-map.43b4418b2c70a44d.webp",
+    "daily-routine-sequence": "/media/signs/signer-v3/context-daily-routine-sequence.4b10831a3921638e.webp",
+    "drink": "/media/signs/signer-v3/context-drink.f135dbf86cd85098.webp",
+    "eat": "/media/signs/signer-v3/context-eat.c57adf647e7e3baa.webp",
+    "event-sequence": "/media/signs/signer-v3/context-event-sequence.b4f7b6bad2c879ef.webp",
+    "family-tree": "/media/signs/signer-v3/context-family-tree.50cb5286f9de6e6d.webp",
+    "feelings": "/media/signs/signer-v3/context-feelings.cf014aee774ffb29.webp",
+    "food": "/media/signs/signer-v3/context-food.4154a19fb1e3a946.webp",
+    "friend": "/media/signs/signer-v3/context-friend.2f6d99cb2960a473.webp",
+    "home": "/media/signs/signer-v3/context-home.2e5220d38703b188.webp",
+    "hospital": "/media/signs/signer-v3/context-hospital.62a09c680989986d.webp",
+    "invitation": "/media/signs/signer-v3/context-invitation.4061f6423c31b1b7.webp",
+    "learning-plan": "/media/signs/signer-v3/context-learning-plan.65eaa841305c2d34.webp",
+    "market": "/media/signs/signer-v3/context-market.210ff5dbb1d140a5.webp",
+    "money": "/media/signs/signer-v3/context-money.f2e06e57556ee6d3.webp",
+    "needs-scenarios": "/media/signs/signer-v3/context-needs-scenarios.fcc9a21a5ae53707.webp",
+    "pen": "/media/signs/signer-v3/context-pen.1e6e17081526a2fb.webp",
+    "phone": "/media/signs/signer-v3/context-phone.685937c26ed7be02.webp",
+    "rice": "/media/signs/signer-v3/context-rice.2b2e0a23e67b5261.webp",
+    "room-description": "/media/signs/signer-v3/context-room-description.241f6e16727f241f.webp",
+    "same-different": "/media/signs/signer-v3/context-same-different.e432af76adb76ada.webp",
+    "school": "/media/signs/signer-v3/context-school.5a48d356b099fead.webp",
+    "shop-transaction": "/media/signs/signer-v3/context-shop-transaction.9d7c5badab00a9be.webp",
+    "size-shape-comparison": "/media/signs/signer-v3/context-size-shape-comparison.a16ef916874f4bda.webp",
+    "student": "/media/signs/signer-v3/context-student.e4619031abbb54b7.webp",
+    "teacher": "/media/signs/signer-v3/context-teacher.b64cfe13aec8b4ce.webp",
+    "today-yesterday-tomorrow": "/media/signs/signer-v3/context-today-yesterday-tomorrow.5feeeb8d56feeec6.webp",
+    "toilet-location": "/media/signs/signer-v3/context-toilet-location.033ccbc4dda12e03.webp",
+    "transport-route": "/media/signs/signer-v3/context-transport-route.001796e0be443fe4.webp",
+    "water": "/media/signs/signer-v3/context-water.7243c530a2e40bbb.webp",
+    "week-calendar": "/media/signs/signer-v3/context-week-calendar.232c822a86966805.webp",
+    "work": "/media/signs/signer-v3/context-work.5e8951885924f5f8.webp",
+    "workplace-request": "/media/signs/signer-v3/context-workplace-request.caab84a0c7436795.webp"
+  }
+}

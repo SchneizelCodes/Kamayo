@@ -2940,5 +2940,8 @@ p {
 .signer-movement-steps { margin: 8px 0 0; padding-left: 1.35rem; line-height: 1.75; }
 .signer-movement-steps li + li { margin-top: 8px; }
 .reference-unavailable { padding: 24px; text-align: center; }
+.signer-shell--portrait .signer-placeholder { position: absolute; inset: 0; padding: 24px; color: #f4f8f5; max-width: none; }
+.signer-shell--portrait .signer-placeholder p { color: #d4e5dc; }
+.signer-shell--portrait .signer-placeholder strong { color: #f4f8f5; }
 @media (max-width: 520px) { .dictionary-filters { display: grid; grid-template-columns: 1fr; gap: 12px; } .dictionary-filters label { display: grid; grid-template-columns: 48px minmax(0,1fr); } .dictionary-entry .entry-art { height: 185px; } .context-image-choices { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .dictionary-entry { transition: none; } .dictionary-entry:hover { transform: none; } }
