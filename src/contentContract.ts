@@ -67,6 +67,9 @@ export interface ReviewedMediaAsset {
   allowOfflinePack: boolean;
   mirrored: false;
   status: ContentStatus;
+  /** Omitted on legacy video records. Images supplement motion; they do not replace it. */
+  kind?: 'video' | 'image';
+  altText?: string | null;
 }
 
 export interface ConceptRecord {
@@ -176,7 +179,8 @@ export function isMediaEligibleForLearner(asset: ReviewedMediaAsset): boolean {
     Boolean(asset.contributorPermissionRef) &&
     Boolean(asset.fslReviewedBy) &&
     Boolean(asset.framingCheckedBy) &&
-    asset.mirrored === false
+    asset.mirrored === false &&
+    (asset.kind !== 'image' || Boolean(asset.altText?.trim()))
   );
 }
 
@@ -188,7 +192,7 @@ export function queryEligibleConcepts(
   const q = query.trim().toLowerCase();
   return records.filter((record) => {
     if (!isContentPublished(record)) return false;
-    if (!record.mediaAssets.some(isMediaEligibleForLearner)) return false;
+    if (!eligibleConceptMedia(record).length) return false;
     if (domain !== 'All signs' && record.domain !== domain) return false;
     if (!q) return true;
     const haystack = [
@@ -201,6 +205,11 @@ export function queryEligibleConcepts(
       .toLowerCase();
     return haystack.includes(q);
   });
+}
+
+export function eligibleConceptMedia(record: ConceptRecord): ReviewedMediaAsset[] {
+  if (!isContentPublished(record)) return [];
+  return record.mediaAssets.filter(asset => asset.conceptId === record.id && asset.contentVersion === record.contentVersion && isMediaEligibleForLearner(asset));
 }
 
 export function toggleSavedConcept(savedIds: string[], concept: ConceptRecord): string[] {

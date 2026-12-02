@@ -10,6 +10,7 @@ export interface SignerPlayerShellProps {
   captionsText?: string;
   framingNote?: string;
   isApprovedMedia?: boolean;
+  isLocalReviewPreview?: boolean;
   onViewed?: () => void;
 }
 
@@ -27,6 +28,7 @@ export function SignerPlayerShell({
   captionsText,
   framingNote = 'Full upper body, face, and hands remain visible. Video stays unmirrored.',
   isApprovedMedia = false,
+  isLocalReviewPreview = false,
   onViewed,
 }: SignerPlayerShellProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -36,20 +38,28 @@ export function SignerPlayerShell({
   const [playing, setPlaying] = useState(false);
   const [mediaError, setMediaError] = useState(false);
 
-  const playable = Boolean(isApprovedMedia && src && !mediaError);
+  const localPreview = process.env.NODE_ENV === 'development' && isLocalReviewPreview;
+  const playable = Boolean((isApprovedMedia || localPreview) && src && !mediaError);
+
+  useEffect(() => {
+    setMediaError(false);
+    setPlaying(false);
+    setSpeed(1);
+    setLoop(false);
+  }, [src]);
 
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.playbackRate = speed;
       videoRef.current.loop = loop;
     }
-  }, [speed, loop]);
+  }, [speed, loop, playable, src]);
 
   const togglePlay = () => {
     const v = videoRef.current;
     if (!v || !playable) return;
     if (v.paused) {
-      void v.play().then(() => onViewed?.()).catch(() => setMediaError(true));
+      void v.play().catch(() => setMediaError(true));
     } else {
       v.pause();
     }
@@ -63,7 +73,8 @@ export function SignerPlayerShell({
   };
 
   return (
-    <section className="signer-shell" aria-label={title}>
+    <section className={`signer-shell${localPreview ? ' signer-shell--portrait' : ''}`} aria-label={title}>
+      {localPreview && <p className="material-review-label" role="note">Contributed clip · local review preview · meaning and permissions unverified</p>}
       <div className="signer-stage">
         {playable ? (
           <video
@@ -73,7 +84,7 @@ export function SignerPlayerShell({
             controls
             playsInline
             preload="metadata"
-            onPlay={() => setPlaying(true)}
+            onPlay={() => { setPlaying(true); if (isApprovedMedia && !localPreview) onViewed?.(); }}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}
             onError={() => {
@@ -165,7 +176,7 @@ export function SignerPlayerShell({
 
       {showCaptions && (
         <div className="signer-support-box">
-          <p className="signer-framing-note">{framingNote}</p>
+          <p className="signer-framing-note">{localPreview ? 'Check that the face, hands and signing space stay visible throughout. Source orientation is preserved; no mirroring is applied.' : framingNote}</p>
           {captionsText && <p className="signer-caption-text">{captionsText}</p>}
         </div>
       )}

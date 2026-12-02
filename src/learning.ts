@@ -1,7 +1,7 @@
-export const stages = ['Beginner', 'Basic Communicator', 'Developing Communicator', 'Experienced Learner', 'Advanced Learner'];
-export const units = ['A new way to connect', 'Everyday greetings', 'Polite exchanges', 'Your first conversations', 'Meet the family', 'People around us', 'Everyday essentials', 'Introducing yourself', 'Asking questions', 'Daily routines', 'Places and directions', 'Sharing your needs', 'Describing your world', 'Everyday situations', 'Longer exchanges', 'Making connections', 'Sharing ideas', 'Stories and experiences', 'Real-world conversations', 'Your next chapter'];
-const first = ['Welcome to FSL', 'First greetings', 'Polite exchanges', 'Greetings in context', 'Your first checkpoint'];
-export const levels = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, title: i < 5 ? first[i] : `${units[Math.floor(i / 5)]} · ${i % 5 + 1}`, unit: Math.floor(i / 5), stage: Math.floor(i / 20), checkpoint: (i + 1) % 5 === 0, stageCheck: (i + 1) % 20 === 0, published: i === 0, prerequisites: i ? [i] : [] }));
+import { curriculum, curriculumLevels } from './curriculum';
+export const stages = curriculum.map(stage => stage.title);
+export const units = curriculum.flatMap(stage => stage.units.map(unit => unit.title));
+export const levels = curriculumLevels;
 export type Progress = { completed: number[]; xp: number; goal: number; onboarding: boolean; completedAt: string | null; reviewAt: string | null };
 export const initialProgress: Progress = { completed: [], xp: 0, goal: 20, onboarding: false, completedAt: null, reviewAt: null };
 export function getLevelState(level: typeof levels[number], p: Progress) {

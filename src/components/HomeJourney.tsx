@@ -27,7 +27,7 @@ export function StatBadges({ xp, completed, streak }: { xp: number; completed: n
 }
 
 const STAGE_ART = ['/visual/medallions/stage-1.webp', '/visual/medallions/stage-2.webp', '/visual/medallions/stage-3.webp', '/visual/medallions/stage-4.webp', '/visual/medallions/stage-5.webp'];
-export function StageJourney({ maya, done, onStart, onLearn }: { maya: React.ReactNode; done: boolean; onStart: () => void; onLearn: () => void }) {
+export function StageJourney({ maya, done, onStart, onLearn }: { maya: React.ReactNode; done: boolean; onStart: () => void; onLearn: (stage?: number) => void }) {
   const ref = useRef<HTMLOListElement>(null); const [k, setK] = useState(0); const [h, setH] = useState(0);
   useEffect(() => {
     const el = ref.current; if (!el || reduced()) return; let raf = 0;
@@ -37,7 +37,7 @@ export function StageJourney({ maya, done, onStart, onLearn }: { maya: React.Rea
   }, []);
   const at = Math.min(stages.length - 1, Math.floor(k * stages.length));
   return <section className="kj-journey" aria-labelledby="kj-title">
-    <div className="section-heading"><h2 id="kj-title">Five stages, one path</h2><button className="text-button" onClick={onLearn}>See all 100 levels <ArrowRight size={16} /></button></div>
+    <div className="section-heading"><h2 id="kj-title">Five stages, one path</h2><button className="text-button" onClick={() => onLearn(0)}>See all 100 levels <ArrowRight size={16} /></button></div>
     <ol ref={ref} className="kj-stages">
       <span className="kj-trail" aria-hidden="true"><i style={{ transform: `scaleY(${k})` }} /></span>
       <span className="kj-maya" aria-hidden="true" style={{ transform: `translateY(${(k * Math.max(0, h - 110)).toFixed(1)}px) rotate(${(Math.sin(k * 18) * 6).toFixed(2)}deg)` }}>{maya}</span>
@@ -50,7 +50,7 @@ export function StageJourney({ maya, done, onStart, onLearn }: { maya: React.Rea
             <h3>{s}</h3>
             <div className="kj-stage-foot">
               <span className="kj-ring" style={{ '--p': `${pct}%` } as React.CSSProperties} aria-label={open ? `${done ? 1 : 0} of 20 levels done` : 'Upcoming'}>{open ? (done ? <Check size={16} /> : <Star size={15} />) : <LockKeyhole size={14} />}</span>
-              {open ? <button className="button green-button" onClick={onStart}>{done ? 'Revisit orientation' : 'Start here'} <ArrowRight size={16} /></button> : <span className="kj-upcoming">Upcoming · awaiting FSL review</span>}
+              {open ? <button className="button green-button" onClick={onStart}>{done ? 'Revisit orientation' : 'Start here'} <ArrowRight size={16} /></button> : <button type="button" className="secondary-button" onClick={() => onLearn(i)}>Explore stage {i + 1}</button>}
             </div>
           </div>
         </li>;

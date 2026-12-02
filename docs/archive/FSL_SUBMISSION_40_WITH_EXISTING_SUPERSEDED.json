@@ -1,0 +1,337 @@
+{
+  "scope": "40-video college submission prototype",
+  "prepared": "2026-12-01",
+  "owners": [
+    "Marcus Pedro",
+    "Joseph Manlapaz"
+  ],
+  "stages": [
+    "Greetings",
+    "Polite exchanges",
+    "People and introductions",
+    "Everyday needs",
+    "Simple conversations"
+  ],
+  "entries": [
+    {
+      "stage": 1,
+      "owner": "Marcus Pedro",
+      "filename": "Hello_sign_FSL.mp4",
+      "description": "Demonstrate Hello.",
+      "reference": "greetings",
+      "existingFile": "Hello.mp4"
+    },
+    {
+      "stage": 1,
+      "owner": "Marcus Pedro",
+      "filename": "Good_morning_sign_FSL.mp4",
+      "description": "Demonstrate Good morning.",
+      "reference": "greetings",
+      "existingFile": "Goodmorning.mp4"
+    },
+    {
+      "stage": 1,
+      "owner": "Marcus Pedro",
+      "filename": "Good_afternoon_sign_FSL.mp4",
+      "description": "Demonstrate Good afternoon.",
+      "reference": "greetings",
+      "existingFile": "Good afternoon.mp4"
+    },
+    {
+      "stage": 1,
+      "owner": "Marcus Pedro",
+      "filename": "Good_night_sign_FSL.mp4",
+      "description": "Demonstrate Good night in its appropriate context.",
+      "reference": "greetings",
+      "existingFile": "Goodnight.mp4"
+    },
+    {
+      "stage": 1,
+      "owner": "Joseph Manlapaz",
+      "filename": "Hi_sign_FSL.mp4",
+      "description": "Demonstrate Hi.",
+      "reference": "greetings",
+      "existingFile": "Hi.mp4"
+    },
+    {
+      "stage": 1,
+      "owner": "Joseph Manlapaz",
+      "filename": "Good_noon_sign_FSL.mp4",
+      "description": "Demonstrate Good noon.",
+      "reference": "greetings",
+      "existingFile": "Good noon.mp4"
+    },
+    {
+      "stage": 1,
+      "owner": "Joseph Manlapaz",
+      "filename": "Good_evening_sign_FSL.mp4",
+      "description": "Demonstrate Good evening.",
+      "reference": "greetings",
+      "existingFile": "Good evening.mp4"
+    },
+    {
+      "stage": 1,
+      "owner": "Joseph Manlapaz",
+      "filename": "How_are_you_sign_FSL.mp4",
+      "description": "Demonstrate How are you?",
+      "reference": "basicGreetings",
+      "existingFile": "How are you.mp4"
+    },
+    {
+      "stage": 2,
+      "owner": "Marcus Pedro",
+      "filename": "Please_sign_FSL.mp4",
+      "description": "Demonstrate Please.",
+      "reference": "basicPhrases",
+      "existingFile": "Please.mp4"
+    },
+    {
+      "stage": 2,
+      "owner": "Marcus Pedro",
+      "filename": "Thank_you_sign_FSL.mp4",
+      "description": "Demonstrate Thank you.",
+      "reference": "basicPhrases",
+      "existingFile": "Thank you.mp4"
+    },
+    {
+      "stage": 2,
+      "owner": "Marcus Pedro",
+      "filename": "Im_fine_sign_FSL.mp4",
+      "description": "Demonstrate the response I am fine.",
+      "reference": "basicGreetings",
+      "existingFile": "Im fine.mp4"
+    },
+    {
+      "stage": 2,
+      "owner": "Marcus Pedro",
+      "filename": "Sorry_sign_FSL.mp4",
+      "description": "Demonstrate an appropriate apology.",
+      "reference": "basicPhrases",
+      "existingFile": null
+    },
+    {
+      "stage": 2,
+      "owner": "Joseph Manlapaz",
+      "filename": "Welcome_sign_FSL.mp4",
+      "description": "Demonstrate Welcome; confirm its intended meaning.",
+      "reference": "basicPhrases",
+      "existingFile": "Welcome.mp4"
+    },
+    {
+      "stage": 2,
+      "owner": "Joseph Manlapaz",
+      "filename": "Nice_to_meet_you_sign_FSL.mp4",
+      "description": "Demonstrate Nice to meet you.",
+      "reference": "basicGreetings",
+      "existingFile": "Nice to meet you.mp4"
+    },
+    {
+      "stage": 2,
+      "owner": "Joseph Manlapaz",
+      "filename": "Excuse_me_sign_FSL.mp4",
+      "description": "Demonstrate Excuse me in context.",
+      "reference": "basicPhrases",
+      "existingFile": null
+    },
+    {
+      "stage": 2,
+      "owner": "Joseph Manlapaz",
+      "filename": "Help_sign_FSL.mp4",
+      "description": "Demonstrate asking for help.",
+      "reference": "basicPhrases",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Marcus Pedro",
+      "filename": "Student_sign_FSL.mp4",
+      "description": "Demonstrate Student.",
+      "reference": "schoolPeople",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Marcus Pedro",
+      "filename": "Teacher_sign_FSL.mp4",
+      "description": "Demonstrate Teacher.",
+      "reference": "schoolPeople",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Marcus Pedro",
+      "filename": "Mother_sign_FSL.mp4",
+      "description": "Demonstrate Mother.",
+      "reference": "family",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Marcus Pedro",
+      "filename": "Father_sign_FSL.mp4",
+      "description": "Demonstrate Father.",
+      "reference": "family",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Joseph Manlapaz",
+      "filename": "Friend_sign_FSL.mp4",
+      "description": "Demonstrate Friend.",
+      "reference": "schoolPeople",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Joseph Manlapaz",
+      "filename": "Family_sign_FSL.mp4",
+      "description": "Demonstrate Family.",
+      "reference": "family",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Joseph Manlapaz",
+      "filename": "Name_sign_FSL.mp4",
+      "description": "Demonstrate asking or referring to a name.",
+      "reference": "introductions",
+      "existingFile": null
+    },
+    {
+      "stage": 3,
+      "owner": "Joseph Manlapaz",
+      "filename": "My_name_expression_FSL.mp4",
+      "description": "Demonstrate a short self-introduction using a sample name.",
+      "reference": "introductions",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Marcus Pedro",
+      "filename": "Water_sign_FSL.mp4",
+      "description": "Demonstrate Water in a drinking context.",
+      "reference": "foodDrink",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Marcus Pedro",
+      "filename": "Book_sign_FSL.mp4",
+      "description": "Demonstrate Book.",
+      "reference": "schoolThings",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Marcus Pedro",
+      "filename": "Where_sign_FSL.mp4",
+      "description": "Demonstrate a Where question.",
+      "reference": "questions",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Marcus Pedro",
+      "filename": "Again_please_expression_FSL.mp4",
+      "description": "Demonstrate asking someone to repeat.",
+      "reference": "basicPhrases",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Joseph Manlapaz",
+      "filename": "Food_sign_FSL.mp4",
+      "description": "Demonstrate Food.",
+      "reference": "foodLesson",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Joseph Manlapaz",
+      "filename": "Pen_sign_FSL.mp4",
+      "description": "Demonstrate a writing pen; confirm the intended sign.",
+      "reference": "schoolThings",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Joseph Manlapaz",
+      "filename": "Home_sign_FSL.mp4",
+      "description": "Demonstrate Home.",
+      "reference": "places",
+      "existingFile": null
+    },
+    {
+      "stage": 4,
+      "owner": "Joseph Manlapaz",
+      "filename": "Numbers_1_to_10_FSL.mp4",
+      "description": "Demonstrate numbers 1 to 10 in one clearly segmented clip.",
+      "reference": "basicTopics",
+      "existingFile": null
+    },
+    {
+      "stage": 5,
+      "owner": "Marcus Pedro",
+      "filename": "See_you_later_sign_FSL.mp4",
+      "description": "Demonstrate See you later.",
+      "reference": "basicGreetings",
+      "existingFile": "See you later.mp4"
+    },
+    {
+      "stage": 5,
+      "owner": "Marcus Pedro",
+      "filename": "See_you_tomorrow_sign_FSL.mp4",
+      "description": "Demonstrate See you tomorrow.",
+      "reference": "basicGreetings",
+      "existingFile": "See you tomorrow.mp4"
+    },
+    {
+      "stage": 5,
+      "owner": "Marcus Pedro",
+      "filename": "Slower_please_expression_FSL.mp4",
+      "description": "Demonstrate asking someone to slow down.",
+      "reference": "basicPhrases",
+      "existingFile": null
+    },
+    {
+      "stage": 5,
+      "owner": "Marcus Pedro",
+      "filename": "School_exchange_conversation_FSL.mp4",
+      "description": "Record a short exchange about a student, teacher or book.",
+      "reference": "practiceTwo",
+      "existingFile": null
+    },
+    {
+      "stage": 5,
+      "owner": "Joseph Manlapaz",
+      "filename": "See_you_soon_sign_FSL.mp4",
+      "description": "Demonstrate See you soon.",
+      "reference": "basicGreetings",
+      "existingFile": "See you soon.mp4"
+    },
+    {
+      "stage": 5,
+      "owner": "Joseph Manlapaz",
+      "filename": "See_you_next_week_sign_FSL.mp4",
+      "description": "Demonstrate See you next week.",
+      "reference": "basicGreetings",
+      "existingFile": "See you next week.mp4"
+    },
+    {
+      "stage": 5,
+      "owner": "Joseph Manlapaz",
+      "filename": "First_meeting_conversation_FSL.mp4",
+      "description": "Record a greeting, name exchange and polite farewell.",
+      "reference": "introductions",
+      "existingFile": null
+    },
+    {
+      "stage": 5,
+      "owner": "Joseph Manlapaz",
+      "filename": "Asking_for_help_conversation_FSL.mp4",
+      "description": "Record a short exchange asking for help or a repeated message.",
+      "reference": "practiceOne",
+      "existingFile": null
+    }
+  ]
+}

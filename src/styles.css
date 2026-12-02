@@ -1,3 +1,65 @@
+/* Curriculum briefs and contributed-media dictionary reuse the learner palette. */
+.stage-brief, .dictionary-intro { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 3vw, 32px); margin: 20px 0 28px; }
+.stage-brief-heading { display: flex; gap: 20px; align-items: center; }
+.stage-brief-heading img { flex: 0 0 88px; object-fit: contain; }
+.stage-brief-heading h2 { margin: 5px 0 8px; }
+.stage-brief p, .dictionary-intro p, .lesson-plan p { line-height: 1.7; }
+.stage-brief h3, .lesson-plan h3 { margin: 22px 0 10px; }
+.stage-brief ul, .material-request-list { padding-left: 22px; line-height: 1.8; }
+.stage-material-summary { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 20px 0 12px; font-size: .9375rem; }
+.stage-material-summary span, .dictionary-intro > div:first-child { display: flex; align-items: center; gap: 8px; }
+.dictionary-intro h2 { font-size: 1.25rem; margin: 0; }
+.material-collection-callout { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; background: var(--mint); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin-bottom: 24px; }
+.material-collection-callout h3 { margin: 0 0 8px; }
+.material-collection-callout p { margin: 0; line-height: 1.6; }
+.material-collection-callout > div { flex: 1 1 260px; }
+.dictionary-filters { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin: 18px 0; }
+.dictionary-filters label { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 1rem; }
+.dictionary-filters select { max-width: 100%; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font: inherit; }
+.material-checkbox { min-height: 44px; }
+.material-checkbox input { width: 20px; height: 20px; accent-color: var(--green); }
+.material-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0 24px; }
+.material-card { padding: 0; min-width: 0; text-align: left; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; font: inherit; cursor: pointer; box-shadow: var(--shadow-card); }
+.material-card:hover { border-color: var(--green); }
+.material-card > div:not(.material-poster) { padding: 20px; }
+.material-card h3 { margin: 10px 0; font-size: 1.125rem; overflow-wrap: anywhere; }
+.material-card p { color: var(--muted); line-height: 1.6; font-size: .9375rem; }
+.material-card .eyebrow { font-size: .875rem; letter-spacing: .04em; }
+.material-card .label { white-space: normal; }
+.material-poster { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface-soft); overflow: hidden; }
+.material-poster img { display: block; width: 100%; height: 240px; object-fit: contain; }
+.material-poster > span { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; width: 100%; background: var(--surface); padding: 8px; font-size: .875rem; }
+.material-status { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.material-status svg { flex-shrink: 0; }
+.dictionary-more { margin: 0 0 24px; }
+.concept-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.concept-chips span { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .9375rem; }
+.lesson-plan .info-card { margin: 24px 0; }
+.content-dialog { max-width: min(850px, calc(100vw - 32px)); }
+.content-dialog > .label { white-space: normal; line-height: 1.7; }
+.content-dialog .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.content-dialog .filter-tabs button { display: flex; align-items: center; gap: 8px; }
+.material-review-label { background: var(--amber-soft); color: var(--amber-ink); border-radius: 12px; padding: 12px 16px; font-size: .9375rem; line-height: 1.6; }
+.material-reference { margin: 20px 0; }
+.material-reference > img { width: 100%; height: auto; object-fit: contain; }
+.material-reference .material-poster { min-height: 240px; }
+.material-reference .material-poster img { height: auto; max-height: 60vh; }
+.content-dialog.modal .signer-shell--portrait .signer-stage { aspect-ratio: auto; height: min(65vh, 640px); min-height: 260px; }
+.content-dialog.modal .signer-shell--portrait video { min-height: 0; max-height: 100%; }
+.material-reference figcaption { line-height: 1.7; margin-top: 14px; color: var(--muted); }
+.candidate-link { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.map-level > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.map-unit .unit-banner > div { min-width: 0; }
+.map-unit .unit-banner p { font-size: .9375rem; line-height: 1.6; margin: 8px 0 0; }
+@media (max-width: 600px) {
+  .material-grid { grid-template-columns: minmax(0, 1fr); }
+  .stage-brief-heading { align-items: flex-start; gap: 12px; }
+  .stage-brief-heading img { width: 56px; height: 56px; flex-basis: 56px; }
+  .stage-brief-heading h2 { font-size: 1.25rem; }
+  .dictionary-filters { align-items: stretch; flex-direction: column; }
+  .dictionary-filters label, .dictionary-filters select { width: 100%; min-width: 0; }
+  .dictionary-filters .material-checkbox { width: auto; }
+}
 :root {
   --font-sans: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
