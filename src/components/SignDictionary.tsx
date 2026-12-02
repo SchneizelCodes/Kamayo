@@ -1,49 +1,58 @@
 "use client";
 import React, { useState } from 'react';
-import { BookOpen, Image as ImageIcon, Search, ShieldCheck, Video, X } from 'lucide-react';
+import { ArrowRight, Image as ImageIcon, Search, Video, X } from 'lucide-react';
 import { curriculum } from '../curriculum';
 import { searchDictionaryPlan, type DictionaryPlanEntry } from '../dictionary';
-import { contributedMedia, getContributedMedia, materialPosterUrl, materialVideoUrl, type ContributedMedia } from '../materials';
-import { CATALOGUE_TOPICS, eligibleConceptMedia, queryEligibleConcepts, type ConceptRecord } from '../contentContract';
-import { SignerPlayerShell } from './SignerPlayerShell';
+import { contributedMedia, materialPosterUrl } from '../materials';
+import { getContextImages, contextImageUrl } from '../contextImages';
 import { ContentDialog } from './ContentDialog';
+import { LessonMaterials } from './LessonMaterials';
 
-const localReview = process.env.NODE_ENV === 'development';
 const PAGE_SIZE = 12;
-function Poster({ id, title }: { id: string; title: string }) {
+const categories = ['All signs', 'Greetings', 'Family', 'Everyday', 'Repair'];
+function domain(entry: DictionaryPlanEntry) {
+  if (/family|parents|siblings/i.test(entry.unit)) return 'Family';
+  if (/^(excuse me|sorry|again please|slower please|I do not understand|help|repeat|slow|yes|no)$/i.test(entry.title)) return 'Repair';
+  return entry.stage === 0 ? 'Greetings' : 'Everyday';
+}
+function EntryArtwork({ entry }: { entry: DictionaryPlanEntry }) {
   const [failed, setFailed] = useState(false);
-  return <div className="material-poster">{failed ? <Video aria-hidden="true"/> : <img src={materialPosterUrl(id)} alt={`Frame extracted from the contributed ${title} clip; not a verified sign illustration`} loading="lazy" onError={() => setFailed(true)}/>}<span><Video size={14}/> Video + reference frame</span></div>;
+  const image = getContextImages([entry.title])[0];
+  const src = entry.mediaIds.length ? materialPosterUrl(entry.mediaIds[0]) : image ? contextImageUrl(image.id)! : null;
+  const topic = domain(entry).toLowerCase();
+  return <div className={`dictionary-art entry-art ${entry.mediaIds.length ? 'entry-art--video' : ''}`}>
+    {src && !failed ? <img className="entry-art-image" src={src} alt={entry.mediaIds.length ? `${entry.title}: frame from the contributed video` : image!.alt} loading="lazy" onError={() => setFailed(true)}/> : <img src={`/visual/medallions/topic-${topic}.webp`} alt="" width={76} height={76}/>}
+    {entry.mediaIds.length > 0 && <span className="entry-play"><Video size={20}/><span className="sr-only">Video available</span></span>}
+  </div>;
 }
 export function SignDictionary() {
   const [query, setQuery] = useState('');
   const [stage, setStage] = useState<number | null>(null);
-  const [suppliedOnly, setSuppliedOnly] = useState(false);
-  const [showCollection, setShowCollection] = useState(false);
+  const [category, setCategory] = useState('All signs');
+  const [availability, setAvailability] = useState('available');
   const [limit, setLimit] = useState(PAGE_SIZE);
-  const [candidate, setCandidate] = useState<ContributedMedia | null>(null);
-  const [planned, setPlanned] = useState<DictionaryPlanEntry | null>(null);
-  const [published, setPublished] = useState<ConceptRecord | null>(null);
-  const [view, setView] = useState<'video' | 'image'>('video');
+  const [selected, setSelected] = useState<DictionaryPlanEntry | null>(null);
   const resetPaging = () => setLimit(PAGE_SIZE);
-  const q = query.trim().toLowerCase();
-  const suppliedMatches = contributedMedia.filter(m => [m.title, ...m.aliases].join(' ').toLowerCase().includes(q));
-  const matches = searchDictionaryPlan(query, stage, suppliedOnly);
-  const approvedMatches = queryEligibleConcepts(CATALOGUE_TOPICS, query, 'All signs');
-  const openCandidate = (media: ContributedMedia) => { setCandidate(media); setView('video'); };
+  const matches = searchDictionaryPlan(query, stage, availability === 'video')
+    .filter(entry => category === 'All signs' || domain(entry) === category)
+    .filter(entry => availability === 'all' || (availability === 'available' && query.trim()) || entry.mediaIds.length || getContextImages([entry.title]).length)
+    .filter(entry => availability !== 'image' || getContextImages([entry.title]).length)
+    .sort((a, b) => Number(Boolean(b.mediaIds.length)) - Number(Boolean(a.mediaIds.length)));
+  const reset = () => { setQuery(''); setStage(null); setCategory('All signs'); setAvailability('available'); resetPaging(); };
   return <>
-    <section className="dictionary-intro"><div><BookOpen size={24}/><h2>Find a sign or plan your next lesson</h2></div><p>Search English or Filipino labels. Planned entries show the materials still needed; only approved demonstrations count as learning content.</p><div className="stage-material-summary"><span>{contributedMedia.length} contributed videos</span><span>{approvedMatches.length} matching published entries</span><span><ImageIcon size={16}/> Video and image support</span></div></section>
-    {localReview && <div className="material-collection-callout"><div><h3>Your contributed greeting collection</h3><p>Watch the 20 local clips and inspect extracted reference frames. This preview awards no XP.</p></div><button type="button" className="secondary-button" aria-pressed={showCollection} onClick={() => { setShowCollection(v => !v); setQuery(''); resetPaging(); }}>{showCollection ? 'Browse curriculum entries' : 'Preview contributed clips'}</button></div>}
-    <label className="search-box"><Search size={20}/><span className="sr-only">Search Filipino or English signs and phrases</span><input placeholder="Search a sign or phrase: salamat, family, questions…" value={query} onChange={e => { setQuery(e.target.value); resetPaging(); }}/>{query && <button type="button" className="icon-button" onClick={() => { setQuery(''); resetPaging(); }} aria-label="Clear search"><X size={16}/></button>}</label>
-    {!showCollection && <div className="dictionary-filters"><label>Stage<select aria-label="Dictionary stage" value={stage ?? 'all'} onChange={e => { setStage(e.target.value === 'all' ? null : Number(e.target.value)); resetPaging(); }}><option value="all">All stages</option>{curriculum.map((s, i) => <option key={s.title} value={i}>{i + 1}. {s.title}</option>)}</select></label><label className="material-checkbox"><input type="checkbox" checked={suppliedOnly} onChange={e => { setSuppliedOnly(e.target.checked); resetPaging(); }}/> Has contributed video</label></div>}
-    {showCollection ? <><p className="muted-small" role="status">{suppliedMatches.length} contributed clips · filenames suggest meaning; review pending</p><div className="material-grid">{suppliedMatches.map(media => <button type="button" className="material-card" key={media.id} onClick={() => openCandidate(media)}><Poster id={media.id} title={media.title}/><div><span className="label">LOCAL REVIEW PREVIEW</span><h3>{media.title}</h3><p>Watch video or inspect a reference frame</p></div></button>)}</div>{!suppliedMatches.length && <p role="status">No contributed clips match this search.</p>}</> : <>
-      {approvedMatches.length > 0 && <section><h2>Published demonstrations</h2><div className="material-grid">{approvedMatches.map(record => <button type="button" className="material-card" key={record.id} onClick={() => setPublished(record)}><div><span className="label">REVIEWED FSL</span><h3>{record.title}</h3><p>{record.summary}</p></div></button>)}</div></section>}
-      <p className="muted-small" role="status">{matches.length} planned entries · showing {Math.min(limit, matches.length)}</p><div className="material-grid">{matches.slice(0, limit).map(entry => <button type="button" className="material-card planned-entry" key={entry.id} onClick={() => setPlanned(entry)}><div><span className="eyebrow">STAGE {entry.stage + 1} · {entry.unit}</span><h3>{entry.title}</h3>{entry.aliases.length > 0 && <p>{entry.aliases.join(' · ')}</p>}<span className="material-status">{entry.mediaIds.length ? <><Video size={15}/> Contributed clip · review pending</> : <><ImageIcon size={15}/> Video + images needed</>}</span></div></button>)}</div>
-      {matches.length > limit && <button type="button" className="secondary-button dictionary-more" onClick={() => setLimit(n => n + PAGE_SIZE)}>Show more entries</button>}
-      {!matches.length && <div className="empty-search"><p>No entries match this search and filter.</p><button type="button" className="secondary-button" onClick={() => { setQuery(''); setStage(null); setSuppliedOnly(false); resetPaging(); }}>Reset search and filters</button></div>}
-    </>}
-    <div className="info-card"><ShieldCheck/><p>FSL is a living language. A Deaf FSL educator reviews meaning, context and documented variants. Still images support a video; they cannot show the whole movement or facial grammar.</p></div>
-    {candidate && <ContentDialog title={candidate.title} onClose={() => setCandidate(null)}><div className="filter-tabs"><button type="button" className={view === 'video' ? 'selected' : ''} aria-pressed={view === 'video'} onClick={() => setView('video')}><Video size={16}/> Video</button><button type="button" className={view === 'image' ? 'selected' : ''} aria-pressed={view === 'image'} onClick={() => setView('image')}><ImageIcon size={16}/> Reference image</button></div>{view === 'video' ? <SignerPlayerShell key={candidate.id} title={`${candidate.title} contributed preview`} src={materialVideoUrl(candidate.id)} isLocalReviewPreview captionsText="The label comes from the supplied filename. It is not yet an educator-verified translation or timed caption."/> : <figure className="material-reference"><Poster id={candidate.id} title={candidate.title}/><figcaption>Automatically extracted frame for inspection. This is not a reviewed handshape guide or a complete sign sequence.</figcaption></figure>}<p className="muted-small">Supplied file: {candidate.filename}</p>{candidate.note && <p className="warning">{candidate.note}</p>}<div className="info-card"><ShieldCheck/><p>Needed before learner publication: contributor permission, performer credit, Deaf FSL review, checked framing, verified translation and timed support where speech is present.</p></div></ContentDialog>}
-    {planned && <ContentDialog title={planned.title} onClose={() => setPlanned(null)}><span className="label">STAGE {planned.stage + 1} · MATERIAL REQUEST</span><p>{planned.unit}</p><ul className="material-request-list"><li>A natural-speed FSL demonstration reviewed by a Deaf FSL educator.</li><li>A short contextual exchange and separate comprehension check clip.</li><li>A clear reference image or reviewed start/middle/end sequence, with image descriptions.</li><li>Verified English/Filipino meaning, usage notes, community variants, credits and permission.</li></ul>{planned.mediaIds.length > 0 ? <><h3>Supplied candidates</h3>{planned.mediaIds.map(id => { const media = getContributedMedia(id)!; return <div className="candidate-link" key={id}><p>{media.title} · awaiting review</p>{localReview && <button type="button" className="secondary-button" onClick={() => { setPlanned(null); openCandidate(media); }}>Preview contributed clip</button>}</div>; })}</> : <p className="muted-small">No matching media has been supplied yet.</p>}</ContentDialog>}
-    {published && <ContentDialog title={published.title} onClose={() => setPublished(null)}><p>{published.summary}</p>{eligibleConceptMedia(published).map(asset => asset.kind === 'image' ? <figure className="material-reference" key={asset.id}><img src={asset.src!} alt={asset.altText!}/><figcaption>{asset.captionText}</figcaption></figure> : <SignerPlayerShell key={asset.id} title={published.title} src={asset.src} isApprovedMedia captionsText={asset.captionText || undefined}/>)}<h3>Credits and usage</h3>{eligibleConceptMedia(published).map(asset => <p key={asset.id}>{asset.performerCredit || 'Contributor'} · version {asset.contentVersion}</p>)}{published.variants.filter(v => v.status === 'published' && v.fslReviewedBy).map(v => <p key={v.id}>{v.usageContext} {v.regionalNotes}</p>)}</ContentDialog>}
+    <label className="search-box"><Search size={20}/><span className="sr-only">Search Filipino or English signs and phrases</span><input placeholder="Find a word or phrase: hello, salamat, family…" value={query} onChange={e => { setQuery(e.target.value); resetPaging(); }}/>{query && <button type="button" className="icon-button" onClick={() => { setQuery(''); resetPaging(); }} aria-label="Clear search"><X size={16}/></button>}</label>
+    <div className="filter-tabs dictionary-categories" aria-label="Dictionary categories">{categories.map(value => <button key={value} type="button" className={category === value ? 'selected' : ''} aria-pressed={category === value} onClick={() => { setCategory(value); resetPaging(); }}>{value}</button>)}</div>
+    <div className="dictionary-filters"><label>Stage<select aria-label="Dictionary stage" value={stage ?? 'all'} onChange={e => { setStage(e.target.value === 'all' ? null : Number(e.target.value)); resetPaging(); }}><option value="all">All stages</option>{curriculum.map((s, i) => <option key={s.title} value={i}>Stage {i + 1} · {s.title}</option>)}</select></label><label>Show<select aria-label="Dictionary media" value={availability} onChange={e => { setAvailability(e.target.value); resetPaging(); }}><option value="available">Available media</option><option value="video">With videos</option><option value="image">With context images</option><option value="all">All entries</option></select></label></div>
+    <div className="dictionary-results-heading"><p role="status">{matches.length} entries · showing {Math.min(limit, matches.length)}</p><span><Video size={16}/>{contributedMedia.length} supplied clips</span></div>
+    <div className="dictionary-grid">{matches.slice(0, limit).map(entry => {
+      const images = getContextImages([entry.title]);
+      return <button type="button" className="dictionary-card dictionary-entry" key={entry.id} onClick={() => setSelected(entry)} aria-label={`Open ${entry.title}`}>
+        <EntryArtwork entry={entry}/><div><span className="label">{domain(entry)} · Stage {entry.stage + 1}</span><h3>{entry.title.charAt(0).toUpperCase() + entry.title.slice(1)}</h3><p>{entry.aliases.filter(alias => alias.toLowerCase() !== entry.title.toLowerCase()).slice(0, 3).join(' · ') || entry.unit}</p><div className="entry-media-status">{entry.mediaIds.length ? <><Video size={15}/> Watch video</> : images.length ? <><ImageIcon size={15}/> View context image</> : 'Materials coming soon'}<ArrowRight size={16}/></div></div>
+      </button>;
+    })}</div>
+    {matches.length > limit && <button type="button" className="secondary-button dictionary-more" onClick={() => setLimit(n => n + PAGE_SIZE)}>Show more entries</button>}
+    {!matches.length && <div className="empty-search"><p>No entries match this search and filter.</p><button type="button" className="secondary-button" onClick={reset}>Reset search and filters</button></div>}
+    <p className="dictionary-footnote">Context pictures explain meaning; videos show the full movement. Contributed demonstrations are available for practice while FSL review is pending.</p>
+    {selected && <ContentDialog title={selected.title} onClose={() => setSelected(null)}><p className="muted-small">Stage {selected.stage + 1} · {selected.unit}</p><LessonMaterials key={selected.id} concepts={[selected.title]} mediaIds={selected.mediaIds}/></ContentDialog>}
   </>;
 }

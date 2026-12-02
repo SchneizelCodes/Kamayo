@@ -1,0 +1,280 @@
+{
+  "planned_context_images": 46,
+  "ready_prompts": 44,
+  "new_if_water_reused": 43,
+  "batch_sizes": [
+    20,
+    20,
+    4
+  ],
+  "queue": [
+    {
+      "batch": 1,
+      "position": 1,
+      "filename": "Student_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 2,
+      "filename": "Teacher_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 3,
+      "filename": "Friend_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 4,
+      "filename": "Family_relationships_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 5,
+      "filename": "Water_context_FSL.png",
+      "existing_example": true
+    },
+    {
+      "batch": 1,
+      "position": 6,
+      "filename": "Food_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 7,
+      "filename": "Book_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 8,
+      "filename": "Pen_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 9,
+      "filename": "Home_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 10,
+      "filename": "School_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 11,
+      "filename": "Work_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 12,
+      "filename": "Needs_scenarios_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 13,
+      "filename": "Classmate_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 14,
+      "filename": "Family_tree_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 15,
+      "filename": "Rice_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 16,
+      "filename": "Eat_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 17,
+      "filename": "Drink_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 18,
+      "filename": "Bag_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 19,
+      "filename": "Phone_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 1,
+      "position": 20,
+      "filename": "Money_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 1,
+      "filename": "Question_scene_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 2,
+      "filename": "Daily_routine_sequence_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 3,
+      "filename": "Week_calendar_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 4,
+      "filename": "Today_yesterday_tomorrow_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 5,
+      "filename": "Clock_time_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 6,
+      "filename": "Community_map_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 7,
+      "filename": "Market_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 8,
+      "filename": "Hospital_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 9,
+      "filename": "Toilet_location_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 10,
+      "filename": "Colors_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 11,
+      "filename": "Size_shape_comparison_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 12,
+      "filename": "Same_different_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 13,
+      "filename": "Feelings_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 14,
+      "filename": "Room_description_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 15,
+      "filename": "Shop_transaction_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 16,
+      "filename": "Transport_route_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 17,
+      "filename": "Appointment_calendar_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 18,
+      "filename": "Event_sequence_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 19,
+      "filename": "Invitation_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 2,
+      "position": 20,
+      "filename": "Birthday_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 3,
+      "position": 1,
+      "filename": "Community_event_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 3,
+      "position": 2,
+      "filename": "Choice_comparison_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 3,
+      "position": 3,
+      "filename": "Workplace_request_context_FSL.png",
+      "existing_example": false
+    },
+    {
+      "batch": 3,
+      "position": 4,
+      "filename": "Learning_plan_context_FSL.png",
+      "existing_example": false
+    }
+  ],
+  "pending_lesson_brief": {
+    "Story_sequence_context_FSL.png": "Wait for the educator-approved signed story and scene order. Do not invent a story image sequence that might mismatch the video.",
+    "Communication_access_context_FSL.png": "Wait for the educator's specific communication-support scenario and intended access arrangement. Do not imply hearing aids, lip-reading or any single support method solves every person's access needs."
+  }
+}

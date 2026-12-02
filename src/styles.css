@@ -2871,3 +2871,46 @@ p {
 .ka-quote p { margin: 0 0 6px; font: 800 1.6rem var(--font-display); color: var(--text-strong); }
 .ka-quote span { color: var(--muted); font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) { .ka-submit .spin { animation: none; } }
+
+/* Restored dictionary card language with actual media, rather than a production-request grid. */
+.dictionary-entry { appearance: none; padding: 0; color: var(--text); text-align: left; font: inherit; cursor: pointer; min-width: 0; transition: transform 180ms ease, border-color 180ms ease; }
+.dictionary-entry:hover { transform: translateY(-3px); border-color: var(--green); }
+.dictionary-entry:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+.dictionary-entry .entry-art { height: 200px; background: var(--cream, #f6efe3); }
+.dictionary-entry:nth-child(3n+2) .entry-art { background: var(--peach); }
+.dictionary-entry:nth-child(3n) .entry-art { background: var(--mint); }
+.entry-art img.entry-art-image { width: 100%; height: 100%; object-fit: contain; }
+.entry-art .entry-play { position: absolute; bottom: 12px; right: 12px; display: grid; place-items: center; width: 38px; height: 38px; margin: 0; border-radius: 50%; background: var(--surface); color: var(--green); box-shadow: var(--shadow-card); }
+.dictionary-entry h3 { text-transform: none; }
+.dictionary-entry .label { white-space: normal; }
+.entry-media-status { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--green); font-size: .875rem; font-weight: 650; }
+.entry-media-status > svg:last-child { margin-left: auto; }
+.dictionary-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 24px 0 16px; color: var(--muted); font-size: .9375rem; }
+.dictionary-results-heading p { margin: 0; }
+.dictionary-results-heading > span { display: flex; align-items: center; gap: 6px; }
+.dictionary-footnote { margin-top: 28px; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+.dictionary-categories { flex-wrap: wrap; }
+.map-level.practice .level-node, .level-node.practice { background: var(--mint); color: var(--green); border-color: var(--green); box-shadow: 0 5px 0 var(--line); }
+.map-level.practice { cursor: pointer; }
+.lesson-materials { min-width: 0; margin: 18px 0 28px; }
+.lesson-media-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.lesson-media-heading h3 { margin: 0; }
+.lesson-media-heading > span { color: var(--muted); font-size: .875rem; }
+.media-view-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.media-view-tabs button { display: inline-flex; align-items: center; gap: 6px; }
+.lesson-media-select { display: grid; gap: 8px; color: var(--muted); margin: 16px 0; font-size: .875rem; }
+.lesson-media-select select { width: 100%; min-width: 0; padding: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--text); border-radius: 12px; font: inherit; }
+.lesson-context-figure { margin: 16px 0; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.lesson-context-figure > img { display: block; width: 100%; max-height: 480px; object-fit: contain; border-radius: 10px; }
+.lesson-context-figure figcaption { color: var(--muted); line-height: 1.6; font-size: .875rem; padding: 12px 4px 2px; }
+.context-image-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 12px; margin: 16px 0; }
+.context-image-choices button { padding: 6px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: inherit; cursor: pointer; }
+.context-image-choices button.selected { border: 2px solid var(--green); }
+.context-image-choices img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 8px; }
+.context-image-choices span { display: block; font-size: .8125rem; line-height: 1.4; padding: 8px 2px; }
+.media-availability-note { border-left: 3px solid var(--green); padding: 10px 14px; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+.lesson-navigation { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; }
+.modal:not(.content-dialog) .lesson-materials .signer-stage { height: min(48vh,420px); aspect-ratio: auto; min-height: 220px; }
+.modal .lesson-materials video { height: 100%; max-height: 100%; }
+@media (max-width: 520px) { .dictionary-filters { display: grid; grid-template-columns: 1fr; gap: 12px; } .dictionary-filters label { display: grid; grid-template-columns: 48px minmax(0,1fr); } .dictionary-entry .entry-art { height: 185px; } .context-image-choices { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .dictionary-entry { transition: none; } .dictionary-entry:hover { transform: none; } }

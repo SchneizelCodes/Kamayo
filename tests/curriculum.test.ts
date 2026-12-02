@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { curriculum, curriculumLevels } from '../src/curriculum';
 import { contributedMedia, getContributedMedia } from '../src/materials';
-import { parseByteRange, canPreviewMaterials } from '../src/server/materialsPreview';
+import { parseByteRange } from '../src/server/materialsPreview';
 import { dictionaryPlan, searchDictionaryPlan } from '../src/dictionary';
 import { eligibleConceptMedia, CATALOGUE_TOPICS, type ReviewedMediaAsset, type ConceptRecord } from '../src/contentContract';
 import React from 'react';
@@ -44,6 +44,8 @@ describe('dictionary and published-media selection', () => {
     expect(searchDictionaryPlan('salamat', null, true).some(e => e.title === 'thank you')).toBe(true);
     expect(searchDictionaryPlan('mabuti', null, true).some(e => e.title === 'I am fine')).toBe(true);
     expect(searchDictionaryPlan('family', 1, false).some(e => e.title === 'family')).toBe(true);
+    expect(searchDictionaryPlan('nanay', 1, false).some(e => e.title === 'mother')).toBe(true);
+    expect(searchDictionaryPlan('pakiulit', 0, false).some(e => e.title === 'again please')).toBe(true);
     expect(searchDictionaryPlan('', 4, true)).toEqual([]);
     expect(searchDictionaryPlan('no such sign xyz', null, false)).toEqual([]);
   });
@@ -60,22 +62,15 @@ describe('dictionary and published-media selection', () => {
   it('renders all 20 specific lesson links in each new stage with honest review status', () => {
     for (const stage of [1, 2, 3, 4]) {
       const html = renderToStaticMarkup(React.createElement(CurriculumExplorer, { progress: initialProgress, stage, onStageChange: () => {}, onStart: () => {}, onDictionary: () => {} }));
-      expect(html.match(/class="map-level upcoming"/g)).toHaveLength(20);
+      expect(html.match(/class="map-level practice"/g)).toHaveLength(20);
       expect(html).toContain(curriculum[stage].title);
       expect(html).toContain('review pending');
-      expect(html).toContain('View lesson plan');
+      expect(html).toContain('Open lesson');
     }
   });
 });
 
-describe('local material preview boundary and seeking', () => {
-  it('serves contributed media only from a development loopback request', () => {
-    expect(canPreviewMaterials('development', '127.0.0.1:3014')).toBe(true);
-    expect(canPreviewMaterials('development', 'localhost:3014')).toBe(true);
-    expect(canPreviewMaterials('production', 'localhost:3014')).toBe(false);
-    expect(canPreviewMaterials('development', 'example.com')).toBe(false);
-    expect(canPreviewMaterials('development', 'localhost.example.com')).toBe(false);
-  });
+describe('material seeking', () => {
   it('handles full, open and suffix byte ranges without accepting malformed ranges', () => {
     expect(parseByteRange(null, 100)).toBeNull();
     expect(parseByteRange('bytes=10-19', 100)).toEqual({ start: 10, end: 19 });

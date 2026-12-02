@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, LockKeyhole, RotateCcw, Star } from 'lucide-react';
+import { ArrowRight, Check, Play, RotateCcw, Star } from 'lucide-react';
 import { CATALOGUE_TOPICS } from '../contentContract';
 import { stages } from '../learning';
 
@@ -49,8 +49,8 @@ export function StageJourney({ maya, done, onStart, onLearn }: { maya: React.Rea
             <span className="eyebrow">STAGE {i + 1} · LEVELS {i * 20 + 1}–{i * 20 + 20}</span>
             <h3>{s}</h3>
             <div className="kj-stage-foot">
-              <span className="kj-ring" style={{ '--p': `${pct}%` } as React.CSSProperties} aria-label={open ? `${done ? 1 : 0} of 20 levels done` : 'Upcoming'}>{open ? (done ? <Check size={16} /> : <Star size={15} />) : <LockKeyhole size={14} />}</span>
-              {open ? <button className="button green-button" onClick={onStart}>{done ? 'Revisit orientation' : 'Start here'} <ArrowRight size={16} /></button> : <button type="button" className="secondary-button" onClick={() => onLearn(i)}>Explore stage {i + 1}</button>}
+              <span className="kj-ring" style={{ '--p': `${pct}%` } as React.CSSProperties} aria-label={open ? `${done ? 1 : 0} of 20 levels done` : 'Open for practice'}>{open ? (done ? <Check size={16} /> : <Star size={15} />) : <Play size={14} />}</span>
+              {open ? <button className="button green-button" onClick={onStart}>{done ? 'Revisit orientation' : 'Start here'} <ArrowRight size={16} /></button> : <button type="button" className="secondary-button" onClick={() => onLearn(i)}>Start stage {i + 1}</button>}
             </div>
           </div>
         </li>;

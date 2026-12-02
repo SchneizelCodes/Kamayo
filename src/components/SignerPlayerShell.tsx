@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Captions, Pause, Play, RefreshCw, Repeat, ShieldAlert, Video } from 'lucide-react';
 
 export interface SignerPlayerShellProps {
@@ -11,6 +11,7 @@ export interface SignerPlayerShellProps {
   framingNote?: string;
   isApprovedMedia?: boolean;
   isLocalReviewPreview?: boolean;
+  isContributedMedia?: boolean;
   onViewed?: () => void;
 }
 
@@ -29,6 +30,7 @@ export function SignerPlayerShell({
   framingNote = 'Full upper body, face, and hands remain visible. Video stays unmirrored.',
   isApprovedMedia = false,
   isLocalReviewPreview = false,
+  isContributedMedia = false,
   onViewed,
 }: SignerPlayerShellProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -38,7 +40,7 @@ export function SignerPlayerShell({
   const [playing, setPlaying] = useState(false);
   const [mediaError, setMediaError] = useState(false);
 
-  const localPreview = process.env.NODE_ENV === 'development' && isLocalReviewPreview;
+  const localPreview = isContributedMedia || isLocalReviewPreview;
   const playable = Boolean((isApprovedMedia || localPreview) && src && !mediaError);
 
   useEffect(() => {
@@ -74,7 +76,7 @@ export function SignerPlayerShell({
 
   return (
     <section className={`signer-shell${localPreview ? ' signer-shell--portrait' : ''}`} aria-label={title}>
-      {localPreview && <p className="material-review-label" role="note">Contributed clip · local review preview · meaning and permissions unverified</p>}
+      {localPreview && <p className="material-review-label" role="note">Practice clip · FSL review pending</p>}
       <div className="signer-stage">
         {playable ? (
           <video

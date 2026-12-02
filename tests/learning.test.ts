@@ -18,10 +18,10 @@ describe('learning boundaries', () => {
     expect(levels.filter(l => l.published).map(l => l.id)).toEqual([1]);
     expect(questions.length).toBeGreaterThanOrEqual(3);
   });
-  it('does not unlock unpublished content or award duplicate orientation XP', () => {
+  it('opens unassessed practice without awarding duplicate orientation XP', () => {
     const once = completeOrientation(initialProgress);
     expect(completeOrientation(once).xp).toBe(20);
-    expect(getLevelState(levels[1], once)).toBe('upcoming');
+    expect(getLevelState(levels[1], once)).toBe('practice');
     expect(getLevelState(levels[0], once)).toBe('completed');
   });
   it('does not accept forged or malformed saved results', () => {

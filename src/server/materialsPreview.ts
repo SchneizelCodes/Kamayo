@@ -1,7 +1,3 @@
-export function canPreviewMaterials(environment: string | undefined, host: string | null): boolean {
-  return environment === 'development' && /^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(host || '');
-}
-
 export function parseByteRange(header: string | null, size: number): { start: number; end: number } | null | 'invalid' {
   if (!header) return null;
   const match = /^bytes=(\d*)-(\d*)$/.exec(header);

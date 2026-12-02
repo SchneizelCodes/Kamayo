@@ -84,7 +84,7 @@ export const curriculumLevels = curriculum.flatMap((stage, stageIndex) => stage.
       id, title, unit: unitIndex, stage: stageIndex, checkpoint, stageCheck: id % 20 === 0,
       published: id === 1, prerequisites: id > 1 ? [id - 1] : [],
       goal: id % 20 === 0 ? stage.assessment : u.goal,
-      activity: checkpoint ? 'Use unseen, educator-reviewed clips for comprehension and recall. Keep self-practice separate from educator-assessed production.' : `Watch a reviewed example for “${title}”, identify its meaning in context, then try recall before replaying.`,
+      activity: checkpoint ? 'Review the unit’s context pictures and available clips. Note what you can recall and what you would like to ask an FSL educator.' : `Explore the pictures and available recordings for “${title}”. Notice the context, then replay any supplied clip at your own pace.`,
       materials: [...u.concepts], mediaIds: [...u.mediaIds], scene: u.scene,
     };
   });

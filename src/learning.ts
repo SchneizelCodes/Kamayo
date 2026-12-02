@@ -5,7 +5,7 @@ export const levels = curriculumLevels;
 export type Progress = { completed: number[]; xp: number; goal: number; onboarding: boolean; completedAt: string | null; reviewAt: string | null };
 export const initialProgress: Progress = { completed: [], xp: 0, goal: 20, onboarding: false, completedAt: null, reviewAt: null };
 export function getLevelState(level: typeof levels[number], p: Progress) {
-  if (!level.published) return 'upcoming';
+  if (!level.published) return 'practice';
   if (p.completed.includes(level.id)) return 'completed';
   return level.prerequisites.every(id => p.completed.includes(id)) ? 'available' : 'locked';
 }

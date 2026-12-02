@@ -1,0 +1,640 @@
+[
+  {
+    "id": "family-relationships",
+    "title": "Family relationships",
+    "filename": "amily_relationships_context_FS.jpeg",
+    "concepts": [
+      "family",
+      "mother",
+      "father",
+      "parent",
+      "caregiver",
+      "sibling",
+      "brother",
+      "sister",
+      "grandmother",
+      "grandfather",
+      "child",
+      "partner",
+      "people and places"
+    ],
+    "alt": "A fictional multigenerational family sharing a meal around a table.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "appointment-calendar",
+    "title": "Appointment calendar",
+    "filename": "Appointment_calendar_context_FSL.jpeg",
+    "concepts": [
+      "appointment",
+      "time",
+      "wait"
+    ],
+    "alt": "A fictional appointment date/time with no real patient/customer details.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "bag",
+    "title": "Bag",
+    "filename": "Bag_context_FSL.jpeg",
+    "concepts": [
+      "bag",
+      "school"
+    ],
+    "alt": "A school or everyday bag, used with the bag entry.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "birthday",
+    "title": "Birthday",
+    "filename": "Birthday_context_FSL.jpeg",
+    "concepts": [
+      "happy birthday",
+      "congratulations"
+    ],
+    "alt": "A generic birthday scene used alongside the supplied celebration candidate.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "book",
+    "title": "Book",
+    "filename": "Book_context_FSL.jpeg",
+    "concepts": [
+      "book",
+      "study"
+    ],
+    "alt": "A clearly visible book, used with the book entry.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "choice-comparison",
+    "title": "Choice comparison",
+    "filename": "Choice_comparison_context_FSL.jpeg",
+    "concepts": [
+      "think",
+      "opinion",
+      "prefer",
+      "because",
+      "reason",
+      "agree",
+      "disagree",
+      "compare",
+      "choice",
+      "explain"
+    ],
+    "alt": "Two clear options with useful differences, supporting preferences and reasons.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "classmate",
+    "title": "Classmate",
+    "filename": "Classmate_context_FSL.jpeg",
+    "concepts": [
+      "classmate",
+      "student",
+      "school"
+    ],
+    "alt": "Two fictional classmates in a shared classroom.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "clock-time",
+    "title": "Clock time",
+    "filename": "Clock_time_context_FSL.jpeg",
+    "concepts": [
+      "time",
+      "appointment",
+      "wait"
+    ],
+    "alt": "An analog clock illustrating the idea of time; exact-time exercises require checked labels.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "colors",
+    "title": "Colors",
+    "filename": "Colors_context_FSL.jpeg",
+    "concepts": [
+      "colors"
+    ],
+    "alt": "Eight distinct color swatches on a cream background.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "community-event",
+    "title": "Community event",
+    "filename": "Community_event_context_FSL.jpeg",
+    "concepts": [
+      "community event",
+      "meeting",
+      "join",
+      "happy mothers day",
+      "happy fathers day"
+    ],
+    "alt": "A fictional community event scene for participation and access requests.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "community-map",
+    "title": "Community map",
+    "filename": "Community_map_context_FSL.jpeg",
+    "concepts": [
+      "left",
+      "right",
+      "straight",
+      "near",
+      "far",
+      "here",
+      "there",
+      "where",
+      "school",
+      "hospital",
+      "market",
+      "home",
+      "toilet"
+    ],
+    "alt": "An illustrated neighborhood with homes, school, market, clinic and restroom connected by paths.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "daily-routine-sequence",
+    "title": "Daily routine sequence",
+    "filename": "Daily_routine_sequence_context_FSL.jpeg",
+    "concepts": [
+      "wake up",
+      "sleep",
+      "wash",
+      "eat breakfast",
+      "study",
+      "go to work"
+    ],
+    "alt": "A sequence of waking, washing, eating, studying/working and sleeping.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "drink",
+    "title": "Drink",
+    "filename": "Drink_context_FSL.jpeg",
+    "concepts": [
+      "drink",
+      "water",
+      "thirsty"
+    ],
+    "alt": "A person drinking water, without signing.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "eat",
+    "title": "Eat",
+    "filename": "Eat_context_FSL.jpeg",
+    "concepts": [
+      "eat",
+      "food",
+      "eat breakfast"
+    ],
+    "alt": "A person eating a meal, without signing.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "event-sequence",
+    "title": "Event sequence",
+    "filename": "Event_sequence_context_FSL.jpeg",
+    "concepts": [
+      "first",
+      "next",
+      "last",
+      "before",
+      "after",
+      "sequence",
+      "past experiences",
+      "time markers"
+    ],
+    "alt": "A short ordered activity sequence for first/next/last and before/after meanings.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "family-tree",
+    "title": "Family tree",
+    "filename": "Family_tree_context_FSL.jpeg",
+    "concepts": [
+      "family",
+      "mother",
+      "father",
+      "parent",
+      "caregiver",
+      "sibling",
+      "brother",
+      "sister",
+      "grandmother",
+      "grandfather",
+      "child",
+      "partner"
+    ],
+    "alt": "An illustrated family tree with portraits across three generations; relationship labels are supplied by the lesson.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "feelings",
+    "title": "Feelings",
+    "filename": "Feelings_context_FSL.jpeg",
+    "concepts": [
+      "happy",
+      "sad",
+      "worried",
+      "past experiences"
+    ],
+    "alt": "Contextual scenes for happy, sad and worried. Ordinary expressions are not presented as FSL facial grammar.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "food",
+    "title": "Food",
+    "filename": "Food_context_FSL.jpeg",
+    "concepts": [
+      "food",
+      "eat",
+      "hungry",
+      "eat breakfast"
+    ],
+    "alt": "An ordinary meal, used as a meaning cue for food.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "friend",
+    "title": "Friend",
+    "filename": "Friend_context_FSL.jpeg",
+    "concepts": [
+      "friend",
+      "hello",
+      "hi",
+      "greetings",
+      "nice to meet you",
+      "how are you",
+      "I am fine",
+      "welcome",
+      "self introduction review"
+    ],
+    "alt": "Friends spending time together.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "home",
+    "title": "Home",
+    "filename": "Home_context_FSL.jpeg",
+    "concepts": [
+      "home",
+      "live",
+      "here",
+      "there",
+      "near",
+      "far"
+    ],
+    "alt": "A home exterior/interior scene used with home/live examples.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "hospital",
+    "title": "Hospital",
+    "filename": "Hospital_context_FSL.jpeg",
+    "concepts": [
+      "hospital",
+      "hurt",
+      "emergency"
+    ],
+    "alt": "A generic hospital or clinic exterior, without patients or medical records.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "invitation",
+    "title": "Invitation",
+    "filename": "Invitation_context_FSL.jpeg",
+    "concepts": [
+      "invite",
+      "join",
+      "can",
+      "cannot",
+      "busy",
+      "free",
+      "agree",
+      "disagree"
+    ],
+    "alt": "A simple fictional invitation showing the occasion, time and place.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "learning-plan",
+    "title": "Learning plan",
+    "filename": "Learning_plan_context_FSL.jpeg",
+    "concepts": [
+      "learning goals",
+      "feedback",
+      "self introduction review",
+      "clarification strategies",
+      "narrative review",
+      "new signer comprehension"
+    ],
+    "alt": "A weekly practice-planner illustration with a book and video motif.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "market",
+    "title": "Market",
+    "filename": "Market_context_FSL.jpeg",
+    "concepts": [
+      "market",
+      "buy",
+      "sell"
+    ],
+    "alt": "A generic market scene, used for places and practical exchanges.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "money",
+    "title": "Money",
+    "filename": "Money_context_FSL.jpeg",
+    "concepts": [
+      "money",
+      "pay",
+      "price",
+      "money amounts",
+      "change",
+      "buy",
+      "sell"
+    ],
+    "alt": "A shopper paying cash at a small shop counter.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "needs-scenarios",
+    "title": "Needs scenarios",
+    "filename": "Needs_scenarios_context_FSL.jpeg",
+    "concepts": [
+      "hungry",
+      "thirsty",
+      "tired",
+      "help",
+      "need",
+      "want"
+    ],
+    "alt": "Four everyday scenes showing a meal, a person resting after activity, tiredness while studying, and someone receiving help.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "pen",
+    "title": "Pen",
+    "filename": "Pen_context_FSL.jpeg",
+    "concepts": [
+      "pen",
+      "study"
+    ],
+    "alt": "A clearly visible writing pen, used with the pen entry.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "phone",
+    "title": "Phone",
+    "filename": "Phone_context_FSL.jpeg",
+    "concepts": [
+      "phone",
+      "communication preferences"
+    ],
+    "alt": "A mobile phone without private screen content, used with the phone entry.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "rice",
+    "title": "Rice",
+    "filename": "Rice_context_FSL.jpeg",
+    "concepts": [
+      "rice",
+      "food",
+      "eat"
+    ],
+    "alt": "A bowl of cooked rice, used as a meaning cue for rice.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "room-description",
+    "title": "Room description",
+    "filename": "Room_description_context_FSL.jpeg",
+    "concepts": [
+      "location descriptions",
+      "depicting examples",
+      "people and places",
+      "perspective shifts",
+      "role shift examples",
+      "narrative reference"
+    ],
+    "alt": "A simple room with distinguishable objects and positions, supporting a signed description task.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "same-different",
+    "title": "Same different",
+    "filename": "Same_different_context_FSL.jpeg",
+    "concepts": [
+      "same",
+      "different"
+    ],
+    "alt": "Object pairs showing same and different.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "school",
+    "title": "School",
+    "filename": "School_context_FSL.jpeg",
+    "concepts": [
+      "school",
+      "classmate",
+      "where"
+    ],
+    "alt": "A school/classroom scene without identifiable learners or school records.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "shop-transaction",
+    "title": "Shop transaction",
+    "filename": "Shop_transaction_context_FSL.jpeg",
+    "concepts": [
+      "buy",
+      "sell",
+      "price",
+      "pay",
+      "change",
+      "numbers 0–20",
+      "numbers 21–100",
+      "money amounts"
+    ],
+    "alt": "A fictional shop counter with items, quantities and prices for a transaction lesson.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "size-shape-comparison",
+    "title": "Size shape comparison",
+    "filename": "Size_shape_comparison_context_FSL.jpeg",
+    "concepts": [
+      "size",
+      "shape",
+      "big",
+      "small",
+      "compare"
+    ],
+    "alt": "Clearly different object sizes and shapes, supporting comparison examples.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "student",
+    "title": "Student",
+    "filename": "Student_context_FSL.jpeg",
+    "concepts": [
+      "student",
+      "study"
+    ],
+    "alt": "A student studying at a desk, without making a sign. Introduces the meaning “student” in Stage 2.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "teacher",
+    "title": "Teacher",
+    "filename": "Teacher_context_FSL.jpeg",
+    "concepts": [
+      "teacher",
+      "school",
+      "classmate",
+      "workplace exchange"
+    ],
+    "alt": "A teacher in a classroom, without making a sign.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "today-yesterday-tomorrow",
+    "title": "Today yesterday tomorrow",
+    "filename": "Today_yesterday_tomorrow_context_FSL.jpeg",
+    "concepts": [
+      "today",
+      "yesterday",
+      "tomorrow",
+      "time markers"
+    ],
+    "alt": "Three adjacent blank calendar cards, with the middle card marked.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "toilet-location",
+    "title": "Toilet location",
+    "filename": "Toilet_location_context_FSL.jpeg",
+    "concepts": [
+      "toilet",
+      "where"
+    ],
+    "alt": "A clear restroom location/sign in a fictional public space.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "transport-route",
+    "title": "Transport route",
+    "filename": "Transport_route_context_FSL.jpeg",
+    "concepts": [
+      "transport",
+      "destination",
+      "left",
+      "right",
+      "straight"
+    ],
+    "alt": "A simple journey/destination scene supporting a transport exchange.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "water",
+    "title": "Water",
+    "filename": "Water_context_FSL.jpeg",
+    "concepts": [
+      "water",
+      "drink",
+      "thirsty"
+    ],
+    "alt": "One clear glass of drinking water. Shows what “water” means; the matching video teaches the FSL expression.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "week-calendar",
+    "title": "Week calendar",
+    "filename": "Week_calendar_context_FS.jpeg",
+    "concepts": [
+      "days of the week",
+      "today",
+      "yesterday",
+      "tomorrow",
+      "time"
+    ],
+    "alt": "An unlabelled weekly calendar with seven columns.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "work",
+    "title": "Work",
+    "filename": "Work_context_FSL.jpeg",
+    "concepts": [
+      "work",
+      "go to work"
+    ],
+    "alt": "A generic workplace scene without personal records.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  },
+  {
+    "id": "workplace-request",
+    "title": "Workplace request",
+    "filename": "Workplace_request_context_FSL.jpeg",
+    "concepts": [
+      "workplace exchange",
+      "request",
+      "clarify",
+      "explain",
+      "topic references"
+    ],
+    "alt": "A fictional workplace interaction setting, supporting a request or schedule change.",
+    "kind": "context",
+    "source": "Supplied Gemini-generated context artwork"
+  }
+]

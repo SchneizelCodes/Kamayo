@@ -6,6 +6,11 @@ export interface DictionaryPlanEntry {
 }
 export const dictionaryPlan: DictionaryPlanEntry[] = [];
 const known = new Set<string>();
+// Written lookup aliases from the original topic dictionary, not sign-formation instructions.
+const lookupAliases: Record<string, string[]> = {
+  mother: ['nanay'], father: ['tatay'], sibling: ['kapatid'], grandmother: ['lola'], grandfather: ['lolo'], family: ['pamilya'],
+  'again please': ['pakiulit'], 'slower please': ['dahan-dahan'], 'I do not understand': ['hindi naintindihan'], help: ['tulong'], 'excuse me': ['makikiraan'],
+};
 for (const [stage, brief] of curriculum.entries()) {
   for (const unit of brief.units) {
     for (const title of unit.concepts) {
@@ -13,7 +18,7 @@ for (const [stage, brief] of curriculum.entries()) {
       if (known.has(key)) continue;
       known.add(key);
       const media = contributedMedia.filter(m => m.concepts.includes(key.replaceAll(' ', '-')) || m.aliases.some(alias => alias.toLowerCase() === key));
-      dictionaryPlan.push({ id: `plan-${dictionaryPlan.length + 1}`, title, stage, unit: unit.title, aliases: [...new Set(media.flatMap(m => m.aliases))], mediaIds: media.map(m => m.id) });
+      dictionaryPlan.push({ id: `plan-${dictionaryPlan.length + 1}`, title, stage, unit: unit.title, aliases: [...new Set([...media.flatMap(m => m.aliases), ...(lookupAliases[title] || [])])], mediaIds: media.map(m => m.id) });
     }
   }
 }
