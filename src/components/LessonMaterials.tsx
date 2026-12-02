@@ -2,8 +2,17 @@
 import React, { useState } from 'react';
 import { Image as ImageIcon, Video } from 'lucide-react';
 import { getContextImages, contextImageUrl } from '../contextImages';
-import { contributedMedia, materialVideoUrl, materialPosterUrl } from '../materials';
+import { contributedMedia, materialVideoUrl, materialPosterUrl, MATERIAL_FRAME, type ContributedMedia } from '../materials';
 import { SignerPlayerShell } from './SignerPlayerShell';
+
+function ClipReference({ clip }: { clip: ContributedMedia }) {
+  const [failed, setFailed] = useState(false);
+  return <figure className="lesson-context-figure">
+    {failed ? <div className="reference-unavailable" role="status"><p>The reference image could not load. You can still watch the video.</p><button type="button" className="secondary-button" onClick={() => setFailed(false)}>Retry image</button></div>
+      : <img src={materialPosterUrl(clip.id)} width={MATERIAL_FRAME.width} height={MATERIAL_FRAME.height} alt={`${clip.title}: signer demonstrating the movement`} onError={() => setFailed(true)}/>}
+    <figcaption>{clip.title} · A still from the same cropped demonstration. Replay the video to follow the full movement.</figcaption>
+  </figure>;
+}
 
 export function LessonMaterials({ concepts, mediaIds = [] }: { concepts: string[]; mediaIds?: string[] }) {
   const videos = contributedMedia.filter(media => mediaIds.includes(media.id));
@@ -22,7 +31,7 @@ export function LessonMaterials({ concepts, mediaIds = [] }: { concepts: string[
     </div>
     {clip && view !== 'context' && <>
       {videos.length > 1 && <label className="lesson-media-select">Choose a clip<select value={clip.id} onChange={e => setActive(e.target.value)}>{videos.map(media => <option key={media.id} value={media.id}>{media.title}</option>)}</select></label>}
-      {view === 'video' ? <SignerPlayerShell key={clip.id} title={`${clip.title} practice video`} src={materialVideoUrl(clip.id)} poster={materialPosterUrl(clip.id)} isContributedMedia captionsText="Watch the full signer, then replay at your own pace. The supplied label is awaiting FSL review."/> : <figure className="lesson-context-figure"><img src={materialPosterUrl(clip.id)} alt={`A frame extracted from the contributed ${clip.title} video`}/><figcaption>A reference frame from the recording. Replay the video to see the complete movement.</figcaption></figure>}
+      {view === 'video' ? <SignerPlayerShell key={clip.id} title={`${clip.title} practice video`} src={materialVideoUrl(clip.id)} poster={materialPosterUrl(clip.id)} isContributedMedia movementSteps={clip.movementSteps}/> : <ClipReference key={clip.id} clip={clip}/>}
       {clip.note && <p className="muted-small">{clip.note}</p>}
     </>}
     {view === 'context' && artwork && <figure className="lesson-context-figure"><img src={contextImageUrl(artwork.id)!} alt={artwork.alt}/><figcaption>{artwork.title} · Meaning and context illustration, not a signing demonstration.</figcaption></figure>}

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Captions, Pause, Play, RefreshCw, Repeat, ShieldAlert, Video } from 'lucide-react';
+import { MATERIAL_FRAME } from '../materials';
 
 export interface SignerPlayerShellProps {
   title: string;
@@ -9,6 +10,7 @@ export interface SignerPlayerShellProps {
   poster?: string;
   captionsText?: string;
   framingNote?: string;
+  movementSteps?: readonly string[];
   isApprovedMedia?: boolean;
   isLocalReviewPreview?: boolean;
   isContributedMedia?: boolean;
@@ -28,6 +30,7 @@ export function SignerPlayerShell({
   poster,
   captionsText,
   framingNote = 'Full upper body, face, and hands remain visible. Video stays unmirrored.',
+  movementSteps,
   isApprovedMedia = false,
   isLocalReviewPreview = false,
   isContributedMedia = false,
@@ -83,9 +86,14 @@ export function SignerPlayerShell({
             ref={videoRef}
             src={src!}
             poster={poster}
+            width={localPreview ? MATERIAL_FRAME.width : undefined}
+            height={localPreview ? MATERIAL_FRAME.height : undefined}
+            muted
             controls
             playsInline
             preload="metadata"
+            onLoadedMetadata={event => { event.currentTarget.muted = true; }}
+            onVolumeChange={event => { if (!event.currentTarget.muted) event.currentTarget.muted = true; }}
             onPlay={() => { setPlaying(true); if (isApprovedMedia && !localPreview) onViewed?.(); }}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}
@@ -178,7 +186,8 @@ export function SignerPlayerShell({
 
       {showCaptions && (
         <div className="signer-support-box">
-          <p className="signer-framing-note">{localPreview ? 'Check that the face, hands and signing space stay visible throughout. Source orientation is preserved; no mirroring is applied.' : framingNote}</p>
+          <p className="signer-framing-note">{movementSteps?.length ? 'Movement in this clip' : framingNote}</p>
+          {movementSteps && <ol className="signer-movement-steps">{movementSteps.map((step, index) => <li key={index}>{step}</li>)}</ol>}
           {captionsText && <p className="signer-caption-text">{captionsText}</p>}
         </div>
       )}

@@ -44,8 +44,6 @@
 .material-reference > img { width: 100%; height: auto; object-fit: contain; }
 .material-reference .material-poster { min-height: 240px; }
 .material-reference .material-poster img { height: auto; max-height: 60vh; }
-.content-dialog.modal .signer-shell--portrait .signer-stage { aspect-ratio: auto; height: min(65vh, 640px); min-height: 260px; }
-.content-dialog.modal .signer-shell--portrait video { min-height: 0; max-height: 100%; }
 .material-reference figcaption { line-height: 1.7; margin-top: 14px; color: var(--muted); }
 .candidate-link { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .map-level > span:last-child { min-width: 0; overflow-wrap: anywhere; }
@@ -2912,5 +2910,35 @@ p {
 .lesson-navigation { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; }
 .modal:not(.content-dialog) .lesson-materials .signer-stage { height: min(48vh,420px); aspect-ratio: auto; min-height: 220px; }
 .modal .lesson-materials video { height: 100%; max-height: 100%; }
+
+/* Reserve one canvas before poster/metadata/playback; intrinsic video size cannot reflow it. */
+.signer-shell--portrait .signer-stage,
+.modal .lesson-materials .signer-shell--portrait .signer-stage {
+  position: relative;
+  display: block;
+  width: min(100%, 420px, calc(60svh * .75));
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+  margin-inline: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #152e27;
+}
+.signer-shell--portrait .signer-stage video,
+.modal .lesson-materials .signer-shell--portrait .signer-stage video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+.signer-movement-steps { margin: 8px 0 0; padding-left: 1.35rem; line-height: 1.75; }
+.signer-movement-steps li + li { margin-top: 8px; }
+.reference-unavailable { padding: 24px; text-align: center; }
 @media (max-width: 520px) { .dictionary-filters { display: grid; grid-template-columns: 1fr; gap: 12px; } .dictionary-filters label { display: grid; grid-template-columns: 48px minmax(0,1fr); } .dictionary-entry .entry-art { height: 185px; } .context-image-choices { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .dictionary-entry { transition: none; } .dictionary-entry:hover { transform: none; } }
