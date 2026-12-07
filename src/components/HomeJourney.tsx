@@ -4,6 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Play, RotateCcw, Star } from 'lucide-react';
 import { CATALOGUE_TOPICS } from '../contentContract';
 import { stages } from '../learning';
+import { playCue } from '../sound';
+import { MayaReaction } from './MayaReaction';
 
 // Kamayo home v2 (2026-11-14, "Palmo" journey). Honest by construction: only Stage 1's orientation is open,
 // every other stage says "upcoming", and the warm-up game uses the dictionary's own Filipino/English lookup
@@ -65,7 +67,7 @@ export function TopicTicker() {
   return <section className="kj-ticker" aria-label="Topics coming to the dictionary"><p className="eyebrow">COMING TO THE DICTIONARY</p><div className="kj-ticker-track" aria-hidden="true"><div>{row.map((w, i) => <span key={i}>{w}<b>✦</b></span>)}</div></div><p className="sr-only">{words.join(', ')}</p></section>;
 }
 
-export function WordMatch() {
+export function WordMatch({ soundOn = false }: { soundOn?: boolean }) {
   const pairs = useMemo(() => CATALOGUE_TOPICS.flatMap(t => t.filipinoAliases.slice(0, t.englishAliases.length).map((f, i) => ({ f, e: t.englishAliases[i] })).filter(p => p.e && p.e !== t.title.toLowerCase())), []);
   const [round, setRound] = useState(0); const [picked, setPicked] = useState<string | null>(null);
   const q = pairs[round % pairs.length];
@@ -73,8 +75,9 @@ export function WordMatch() {
   const right = picked === q.e;
   return <section className="kj-game" aria-labelledby="kj-game-title">
     <div><p className="eyebrow">A QUICK WARM-UP</p><h2 id="kj-game-title">What does <em>“{q.f}”</em> mean?</h2><p className="muted-small">Words first, signs soon. These are the dictionary’s lookup words.</p></div>
-    <div className="kj-game-options" role="group" aria-label="Choose the meaning">{options.map(o => <button key={o} type="button" disabled={!!picked} className={picked ? (o === q.e ? 'right' : o === picked ? 'wrong' : '') : ''} onClick={() => setPicked(o)}>{o}</button>)}</div>
+    <div className="kj-game-options" role="group" aria-label="Choose the meaning">{options.map(o => <button key={o} type="button" disabled={!!picked} className={picked ? (o === q.e ? 'right' : o === picked ? 'wrong' : '') : ''} onClick={() => { setPicked(o); playCue(o === q.e ? 'correct' : 'retry', soundOn); }}>{o}</button>)}</div>
+    {picked && <MayaReaction key={`${round}-${picked}`} mood={right ? 'correct' : 'retry'} variant={round} speech={false}/>}
     <p className="kj-game-result" role="status" aria-live="polite">{picked ? (right ? 'Tama! That’s right.' : `Almost. “${q.f}” means “${q.e}”.`) : ''}</p>
-    {picked && <button type="button" className="text-button" onClick={() => { setPicked(null); setRound(r => r + 1); }}><RotateCcw size={15} /> Another word</button>}
+    {picked && <button type="button" className="text-button" onClick={() => { setPicked(null); setRound(r => r + 1); playCue('select', soundOn); }}><RotateCcw size={15} /> Another word</button>}
   </section>;
 }

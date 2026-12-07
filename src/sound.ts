@@ -1,4 +1,4 @@
-export type KamayoCue = 'select' | 'correct' | 'retry' | 'complete';
+export type KamayoCue = 'select' | 'correct' | 'retry' | 'complete' | 'whoosh' | 'reward';
 
 export const SOUND_STORAGE_KEY = 'kamayo-sound-v1';
 
@@ -7,6 +7,8 @@ const CUE_VOLUMES: Record<KamayoCue, number> = {
   retry: 0.32,
   correct: 0.44,
   complete: 0.52,
+  whoosh: 0.3,
+  reward: 0.5,
 };
 
 const audioCache = new Map<KamayoCue, HTMLAudioElement>();
@@ -17,9 +19,11 @@ export function parseSoundSetting(raw: string | null): boolean {
   return raw === 'on';
 }
 
-export function readSoundSetting(): boolean {
+/** With no saved choice, `fallback` decides (demo mode starts with sound on so the reactions are heard). */
+export function readSoundSetting(fallback = false): boolean {
   try {
-    return parseSoundSetting(localStorage.getItem(SOUND_STORAGE_KEY));
+    const raw = localStorage.getItem(SOUND_STORAGE_KEY);
+    return raw === null ? fallback : parseSoundSetting(raw);
   } catch {
     return false;
   }
