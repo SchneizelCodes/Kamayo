@@ -1,5 +1,5 @@
 import { curriculum } from '../curriculum';
-import { levels } from '../learning';
+import { levels, questions } from '../learning';
 import { contributedMedia } from '../materials';
 import { contextImages, contextImageUrl } from '../contextImages';
 import { dictionaryPlan, displayTitle } from '../dictionary';
@@ -13,7 +13,8 @@ export type Round =
   | { kind: 'picture'; prompt: string; imageId: string; imageUrl: string; imageAlt: string; options: string[]; answer: number; explain: string }
   | { kind: 'pick-picture'; prompt: string; target: string; images: { id: string; url: string; alt: string }[]; answer: number; explain: string }
   | { kind: 'word'; prompt: string; word: string; options: string[]; answer: number; explain: string }
-  | { kind: 'group'; prompt: string; options: string[]; answer: number; explain: string };
+  | { kind: 'group'; prompt: string; options: string[]; answer: number; explain: string }
+  | { kind: 'fact'; prompt: string; title: string; options: string[]; answer: number; explain: string };
 
 /** Small deterministic random generator so a level always plays the same way. */
 function rng(seed: number) {
@@ -43,6 +44,8 @@ export function levelInfo(levelId: number) {
 }
 
 export function buildRounds(levelId: number): Round[] {
+  // Level 1 is the orientation: the three FSL facts, played in the world like every other level.
+  if (levelId === 1) return questions.map(q => ({ kind: 'fact' as const, prompt: q.prompt, title: q.title, options: [...q.options], answer: q.answer, explain: q.explanation }));
   const { level, unit, indexInUnit } = levelInfo(levelId);
   const r = rng(levelId);
   const count = level.checkpoint ? 6 : 4;

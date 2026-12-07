@@ -18,8 +18,13 @@ import { DEMO_MODE, readReducedMotion, resetDemoData, writeReducedMotion } from 
 import IntroScene, { introSeen } from './components/IntroScene';
 import WorldMap from './components/WorldMap';
 import GameShell from './components/game/GameShell';
+import dynamic from 'next/dynamic';
+// The 3D world loads only after the welcome screen, so the first screen stays light.
+const WorldGame = dynamic(() => import('./components/world/WorldGame'), { ssr: false, loading: () => <div className="w3-loading"><img src="/visual/maya/pose-hopping.webp" alt="" width={120}/><p>Flying to the islands…</p></div> });
+import { webglAvailable } from './components/world/webgl';
 import { recordPractice } from './learning';
 import './game.css';
+import './world.css';
 import { duckMusic, readMusicSetting, startMusic, stopMusic, writeMusicSetting } from './music';
 
 type Page = 'Home' | 'Learn' | 'Review' | 'Dictionary' | 'Family' | 'Profile';
@@ -69,6 +74,7 @@ function App() {
   const [dark, setDark] = useState(false);
   const [soundOn, setSoundOn] = useState<boolean>(() => readSoundSetting(DEMO_MODE));
   const [calm, setCalm] = useState<boolean>(() => readReducedMotion());
+  const [webgl] = useState<boolean>(() => typeof window !== 'undefined' && webglAvailable());
   const [introDone, setIntroDone] = useState<boolean>(() => typeof window === 'undefined' ? true : introSeen());
   const [musicOn, setMusicOn] = useState<boolean>(() => readMusicSetting(DEMO_MODE));
   const toggleMusic = () => { const next = !musicOn; setMusicOn(next); writeMusicSetting(next); if (next) startMusic(true); else stopMusic(); };
@@ -116,6 +122,7 @@ function App() {
   if (!introDone) return <IntroScene soundOn={soundOn} calm={calm} onDone={() => { setIntroDone(true); startMusic(musicOn); }}/>;
   if (account.ready && !account.session && !guest) return <AuthPage onGuest={continueAsGuest}/>;
   // Game mode (2026-12-07): no pages after the welcome screen, one full-screen world like Interland.
+  if ((DEMO_MODE || !account.session) && webgl) return <WorldGame orientationDone={done} reviewDue={reviewDue} streak={streak} baseXp={progress.xp} soundOn={soundOn} toggleSound={toggleSound} musicOn={musicOn} toggleMusic={toggleMusic} calm={calm} toggleCalm={toggleCalm} dark={dark} toggleDark={() => setDark(d => !d)} onOrientationDone={() => setProgress(p => ({ ...completeOrientation(p), onboarding: true }))} onReviewDone={missed => setProgress(p => completeReview(p, kamayoToday(), missed === 0))} onPracticed={() => setProgress(p => recordPractice(p, kamayoToday()))} onResetDemo={resetDemo} resetArmed={resetArmed}/>;
   if (DEMO_MODE || !account.session) return <>
     <GameShell orientationDone={done} reviewDue={reviewDue} streak={streak} baseXp={progress.xp} soundOn={soundOn} toggleSound={toggleSound} musicOn={musicOn} toggleMusic={toggleMusic} calm={calm} toggleCalm={toggleCalm} dark={dark} toggleDark={() => setDark(d => !d)} onOrientation={start} onPracticed={() => setProgress(p => recordPractice(p, kamayoToday()))} onResetDemo={resetDemo} resetArmed={resetArmed}/>
     {onboarding && <Modal onClose={() => setOnboarding(false)} title="Make a little room for learning"><Sprout small mood="calm"/><p>Choose a daily intention. You can change it any time.</p><div className="goal-options">{[10, 20, 30].map((n, i) => <button key={n} className={progress.goal === n ? 'selected' : ''} onClick={() => { setProgress({ ...progress, goal: n }); playCue('select', soundOn); }}><span>{['A gentle start', 'A steady rhythm', 'A little extra'][i]}</span><strong>{n} XP / day</strong>{progress.goal === n && <Check size={19}/>}</button>)}</div><button className="button green-button full" onClick={() => { setProgress(p => ({ ...p, onboarding: true })); setOnboarding(false); setLesson(true); }}>Begin <ArrowRight size={18}/></button></Modal>}
