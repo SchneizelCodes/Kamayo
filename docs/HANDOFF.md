@@ -1,5 +1,20 @@
 # Kamayo implementation handoff
 
+## 2026-12-07 - demo mode, game loop and the 3D world (Claude)
+
+What changed:
+- Demo mode is on by default (`src/demo.ts`; turn off with `NEXT_PUBLIC_KAMAYO_DEMO=off`). No Supabase client is created, the sign-in form is disabled, and progress stays in the browser. Reset demo clears every `kamayo-*` key.
+- In demo mode on capable devices, the whole app is one 3D world (`src/components/world/`): live opening (crane through clouds, islands rise, Maya flies in) with the guest start on the title card, island hub (desktop wide shot, phone carousel), islands with 20 stepping-stone levels, levels played on the island edge, sign-book library hut, unit and island celebrations, player level, XP bar and combo bonus.
+- All 100 levels are playable from existing material only (`src/game/rounds.ts`): supplied clips without review notes, context pictures, Filipino lookup words. Level 1 is the orientation. Guest stars and XP: `src/game/state.ts` (`kamayo-game-v1`, XP recomputed from stars).
+- Landmarks are Blender models (`scripts/blender/landmarks.py` -> `public/world/models/*.glb`, Meshopt, 220 KB total). Islands, grass and 3D Maya are built in code.
+- Fallbacks: no hardware WebGL (SwiftShader/llvmpipe/software or a major performance caveat) -> the 2D game; demo off -> the earlier intro film, sign-in page and pages. `?webgl` forces 3D for testing.
+
+Speed rules applied from the vault (Making an animated portfolio fast; Home page speed and the server first screen): hardware-only WebGL, world mounted after idle, models preloaded then, effects only at 1024 px and wider, DPR capped at 1.4 on phones, rendering paused while a panel is open, automatic drop to low quality when the frame rate falls.
+
+Checks: 66 tests, TypeScript, production build; Playwright with forced WebGL at 1280x720 and 390x844 through opening, hub, library, island, level, combo and unit celebration. Not yet measured: Lighthouse on the deployed site, real phones, real GPU frame rate.
+
+Still open: FSL review of every clip, 35 new recordings not yet in the media build, Blender island bodies, island-clear cutscene polish.
+
 ## 2026-12-03 - deployment media repair (supersedes local-cache serving below)
 
 Live `/api/materials/hello?v=signer-v2` returned 404: the previous server route depended on an ignored `.local` cache absent from Vercel builds. This was a deployment packaging failure, unrelated to learner sign-in or a database. Guest access stays unchanged.

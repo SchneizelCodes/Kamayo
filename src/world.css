@@ -85,3 +85,32 @@
 html[data-motion='reduce'] .w3-pop { display: none; }
 .w3-loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: linear-gradient(#bfe0dc, #fbf3e2); font: 800 1.1rem var(--font-sans); color: #17352e; }
 .w3-loading img { animation: maya-float 1.6s ease-in-out infinite; }
+/* live opening overlays */
+.w3-open { position: absolute; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; background: radial-gradient(circle at 50% 45%, rgba(255,250,238,.5), rgba(255,250,238,0) 65%); }
+.w3-open img { filter: drop-shadow(0 10px 18px rgba(40,60,40,.22)); animation: maya-float 2.6s ease-in-out infinite; }
+.w3 > .intro-skip { z-index: 41; }
+.w3-titlecard { position: absolute; z-index: 40; left: 0; right: 0; top: 9vh; display: grid; justify-items: center; gap: 8px; padding: 0 20px; text-align: center; animation: intro-rise .8s var(--ease-settle) both; }
+.w3-titlecard h1 { margin: 0; font: 900 clamp(3rem, 9vw, 5.2rem) var(--font-display); letter-spacing: -.03em; color: #17352e; text-shadow: 0 3px 0 rgba(255,255,255,.85), 0 0 30px rgba(255,255,255,.7); }
+.w3-titlecard h1 span { color: #e0a43a; }
+.w3-titlecard p { margin: 0; font: 700 clamp(1rem, 2.4vw, 1.3rem) var(--font-sans); color: #2f4b43; text-shadow: 0 0 14px #fff; }
+.w3-titlecard .w3-demo-note { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,246,220,.94); border: 1px solid #ecd28c; color: #5d4300; font: 700 .85rem var(--font-sans); text-shadow: none; }
+
+/* game HUD: player level, combo, celebrations */
+.g-level { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px 0 6px; border-radius: 999px; background: rgba(255,255,255,.9); box-shadow: 0 4px 14px rgba(30,60,45,.12); font-weight: 800; color: #17352e; }
+.g-level b { display: grid; place-items: center; min-width: 40px; height: 28px; padding: 0 6px; border-radius: 999px; background: #1d6b58; color: #fff; font-size: .78rem; }
+.g-level i { display: block; width: 54px; height: 7px; border-radius: 99px; background: #e2ecdf; overflow: hidden; }
+.g-level i em { display: block; height: 100%; background: linear-gradient(90deg, #1d8a72, #6cc48a); border-radius: inherit; transition: width .6s var(--ease-settle); }
+.g-level svg { color: #1d8a72; }
+.w3-combo { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: #ffd25a; color: #17352e; font: 900 .8rem var(--font-sans); box-shadow: 0 3px 0 #b8891c; animation: maya-pop .45s var(--ease-settle) both; }
+.w3-celebrate { position: absolute; z-index: 36; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); translate: -50% 0; width: min(560px, calc(100% - 24px)); display: grid; justify-items: center; gap: 8px; padding: 18px 22px 20px; border-radius: 26px; background: rgba(255,253,247,.94); text-align: center; box-shadow: 0 24px 60px rgba(20,50,40,.25); animation: intro-rise .6s .3s var(--ease-settle) both; }
+.w3-ribbon { padding: 6px 18px; border-radius: 8px; background: #e0a43a; color: #fff; font: 900 .85rem var(--font-sans); letter-spacing: .14em; box-shadow: 0 4px 0 #a6741a; }
+.w3-celebrate h2 { margin: 2px 0 0; font: 900 clamp(1.6rem, 4vw, 2.4rem) var(--font-display); color: #17352e; }
+.w3-celebrate p { margin: 0 0 6px; color: #4d5e57; }
+@media (max-width: 700px) { .g-level i { display: none; } .g-level { padding: 0 10px 0 5px; } }
+.w3-prompt { left: 0; right: 0; margin: 0 auto; translate: none; width: fit-content; }
+.w3-fact { left: 0; right: 0; margin: 0 auto; translate: none; width: fit-content; }
+.w3-carousel { position: absolute; z-index: 25; left: 0; right: 0; bottom: 84px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; }
+.w3-carousel > div { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.w3-carousel span { font: 800 .72rem var(--font-sans); letter-spacing: .12em; color: #2f4b43; text-shadow: 0 0 10px #fff; }
+.w3-carousel .button { min-height: 48px; }
+@media (max-width: 700px) { .w3-title { top: 118px; } .w3-units { justify-content: flex-start; } }

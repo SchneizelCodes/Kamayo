@@ -75,6 +75,9 @@ function App() {
   const [soundOn, setSoundOn] = useState<boolean>(() => readSoundSetting(DEMO_MODE));
   const [calm, setCalm] = useState<boolean>(() => readReducedMotion());
   const [webgl] = useState<boolean>(() => typeof window !== 'undefined' && webglAvailable());
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const playOpeningAudio = () => { if (!soundOn) return; try { const a = new Audio('/intro/kamayo-opening.mp3'); a.volume = 0.75; void a.play().catch(() => { /* blocked */ }); } catch { /* optional */ } };
   const [introDone, setIntroDone] = useState<boolean>(() => typeof window === 'undefined' ? true : introSeen());
   const [musicOn, setMusicOn] = useState<boolean>(() => readMusicSetting(DEMO_MODE));
   const toggleMusic = () => { const next = !musicOn; setMusicOn(next); writeMusicSetting(next); if (next) startMusic(true); else stopMusic(); };
@@ -119,10 +122,13 @@ function App() {
   const action = nextAction(progress, today);
   const reviewDue = action.kind === 'review';
   const runAction = () => action.kind === 'continue' ? (setStage(0), go('Learn'), setRequestedLesson(action.levelId)) : start();
+  // The app reads this browser's storage, so it renders only after mounting (no server/client mismatch).
+  if (!mounted) return <div className="w3-loading"><img src="/visual/maya/logo-clay.webp" alt="" width={96}/></div>;
+  // Demo mode with 3D: the live opening, guest start and the whole game happen inside one world.
+  if (DEMO_MODE && webgl) return <WorldGame skipOpening={introDone} startOpeningAudio={playOpeningAudio} onEnter={() => { continueAsGuest(); try { sessionStorage.setItem('kamayo-intro-seen', '1'); } catch { /* optional */ } setIntroDone(true); window.setTimeout(() => startMusic(musicOn), soundOn ? 4200 : 0); }} orientationDone={done} reviewDue={reviewDue} streak={streak} baseXp={progress.xp} soundOn={soundOn} toggleSound={toggleSound} musicOn={musicOn} toggleMusic={toggleMusic} calm={calm} toggleCalm={toggleCalm} dark={dark} toggleDark={() => setDark(d => !d)} onOrientationDone={() => setProgress(p => ({ ...completeOrientation(p), onboarding: true }))} onReviewDone={missed => setProgress(p => completeReview(p, kamayoToday(), missed === 0))} onPracticed={() => setProgress(p => recordPractice(p, kamayoToday()))} onResetDemo={resetDemo} resetArmed={resetArmed}/>;
   if (!introDone) return <IntroScene soundOn={soundOn} calm={calm} onDone={() => { setIntroDone(true); startMusic(musicOn); }}/>;
   if (account.ready && !account.session && !guest) return <AuthPage onGuest={continueAsGuest}/>;
   // Game mode (2026-12-07): no pages after the welcome screen, one full-screen world like Interland.
-  if ((DEMO_MODE || !account.session) && webgl) return <WorldGame orientationDone={done} reviewDue={reviewDue} streak={streak} baseXp={progress.xp} soundOn={soundOn} toggleSound={toggleSound} musicOn={musicOn} toggleMusic={toggleMusic} calm={calm} toggleCalm={toggleCalm} dark={dark} toggleDark={() => setDark(d => !d)} onOrientationDone={() => setProgress(p => ({ ...completeOrientation(p), onboarding: true }))} onReviewDone={missed => setProgress(p => completeReview(p, kamayoToday(), missed === 0))} onPracticed={() => setProgress(p => recordPractice(p, kamayoToday()))} onResetDemo={resetDemo} resetArmed={resetArmed}/>;
   if (DEMO_MODE || !account.session) return <>
     <GameShell orientationDone={done} reviewDue={reviewDue} streak={streak} baseXp={progress.xp} soundOn={soundOn} toggleSound={toggleSound} musicOn={musicOn} toggleMusic={toggleMusic} calm={calm} toggleCalm={toggleCalm} dark={dark} toggleDark={() => setDark(d => !d)} onOrientation={start} onPracticed={() => setProgress(p => recordPractice(p, kamayoToday()))} onResetDemo={resetDemo} resetArmed={resetArmed}/>
     {onboarding && <Modal onClose={() => setOnboarding(false)} title="Make a little room for learning"><Sprout small mood="calm"/><p>Choose a daily intention. You can change it any time.</p><div className="goal-options">{[10, 20, 30].map((n, i) => <button key={n} className={progress.goal === n ? 'selected' : ''} onClick={() => { setProgress({ ...progress, goal: n }); playCue('select', soundOn); }}><span>{['A gentle start', 'A steady rhythm', 'A little extra'][i]}</span><strong>{n} XP / day</strong>{progress.goal === n && <Check size={19}/>}</button>)}</div><button className="button green-button full" onClick={() => { setProgress(p => ({ ...p, onboarding: true })); setOnboarding(false); setLesson(true); }}>Begin <ArrowRight size={18}/></button></Modal>}

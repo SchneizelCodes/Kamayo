@@ -45,3 +45,19 @@ describe('game progress', () => {
     expect(g.xp).toBe(10);
   });
 });
+
+import { existsSync, statSync } from 'node:fs';
+describe('3D world assets', () => {
+  it('ships every Blender landmark as a small compressed GLB', () => {
+    for (const n of ['arch', 'kubo', 'store', 'jeepney', 'storytree', 'library']) {
+      const f = `public/world/models/${n}.glb`;
+      expect(existsSync(f)).toBe(true);
+      expect(statSync(f).size).toBeLessThan(120_000);
+    }
+  });
+  it('level 1 is the orientation, played in the world', () => {
+    const r = buildRounds(1);
+    expect(r.length).toBe(3);
+    expect(r.every(x => x.kind === 'fact')).toBe(true);
+  });
+});
