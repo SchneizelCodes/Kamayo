@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Image as ImageIcon, Search, Video, X } from 'lucide-react';
 import { curriculum } from '../curriculum';
-import { searchDictionaryPlan, type DictionaryPlanEntry } from '../dictionary';
+import { displayTitle, searchDictionaryPlan, type DictionaryPlanEntry } from '../dictionary';
 import { contributedMedia, materialPosterUrl } from '../materials';
 import { getContextImages, contextImageUrl } from '../contextImages';
 import { ContentDialog } from './ContentDialog';
@@ -47,12 +47,12 @@ export function SignDictionary() {
     <div className="dictionary-grid">{matches.slice(0, limit).map(entry => {
       const images = getContextImages([entry.title]);
       return <button type="button" className="dictionary-card dictionary-entry" key={entry.id} onClick={() => setSelected(entry)} aria-label={`Open ${entry.title}`}>
-        <EntryArtwork entry={entry}/><div><span className="label">{domain(entry)} · Stage {entry.stage + 1}</span><h3>{entry.title.charAt(0).toUpperCase() + entry.title.slice(1)}</h3><p>{entry.aliases.filter(alias => alias.toLowerCase() !== entry.title.toLowerCase()).slice(0, 3).join(' · ') || entry.unit}</p><div className="entry-media-status">{entry.mediaIds.length ? <><Video size={15}/> Watch video</> : images.length ? <><ImageIcon size={15}/> View context image</> : 'Materials coming soon'}<ArrowRight size={16}/></div></div>
+        <EntryArtwork entry={entry}/><div><span className="label">{domain(entry)} · Stage {entry.stage + 1}</span><h3>{displayTitle(entry.title)}</h3><p>{entry.aliases.filter(alias => alias.toLowerCase() !== entry.title.toLowerCase()).slice(0, 3).join(' · ') || entry.unit}</p><div className="entry-media-status">{entry.mediaIds.length ? <><Video size={15}/> Watch video</> : images.length ? <><ImageIcon size={15}/> View context image</> : 'Materials coming soon'}<ArrowRight size={16}/></div></div>
       </button>;
     })}</div>
     {matches.length > limit && <button type="button" className="secondary-button dictionary-more" onClick={() => setLimit(n => n + PAGE_SIZE)}>Show more entries</button>}
     {!matches.length && <div className="empty-search"><p>No entries match this search and filter.</p><button type="button" className="secondary-button" onClick={reset}>Reset search and filters</button></div>}
     <p className="dictionary-footnote">Context pictures explain meaning; videos show the full movement. Contributed demonstrations are available for practice while FSL review is pending.</p>
-    {selected && <ContentDialog title={selected.title} onClose={() => setSelected(null)}><p className="muted-small">Stage {selected.stage + 1} · {selected.unit}</p><LessonMaterials key={selected.id} concepts={[selected.title]} mediaIds={selected.mediaIds}/></ContentDialog>}
+    {selected && <ContentDialog title={displayTitle(selected.title)} onClose={() => setSelected(null)}><p className="muted-small">Stage {selected.stage + 1} · {selected.unit}</p><LessonMaterials key={selected.id} concepts={[selected.title]} mediaIds={selected.mediaIds}/></ContentDialog>}
   </>;
 }

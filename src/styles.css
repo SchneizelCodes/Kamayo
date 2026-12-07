@@ -2724,7 +2724,8 @@ p {
 .page-banner { margin: 0 0 22px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 21 / 7; }
 .page-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
 [data-theme='dark'] .page-banner img { filter: brightness(.78) saturate(.9); }
-@media (max-width: 760px) { .page-banner { aspect-ratio: 16 / 9; border-radius: 16px; } }
+@media (min-width: 761px) { .page-banner { aspect-ratio: 4 / 1; } }
+@media (max-width: 760px) { .page-banner { aspect-ratio: auto; width: 100%; height: 22vw; min-height: 84px; max-height: 132px; margin-bottom: 16px; border-radius: 16px; } }
 /* Companion card: a whisper of handmade paper (K-07) */
 .companion-card { background-image: linear-gradient(color-mix(in srgb, var(--surface) 86%, transparent), color-mix(in srgb, var(--surface) 86%, transparent)), url('/visual/paper-green.webp'); background-size: auto, cover; }
 
@@ -2945,3 +2946,15 @@ p {
 .signer-shell--portrait .signer-placeholder strong { color: #f4f8f5; }
 @media (max-width: 520px) { .dictionary-filters { display: grid; grid-template-columns: 1fr; gap: 12px; } .dictionary-filters label { display: grid; grid-template-columns: 48px minmax(0,1fr); } .dictionary-entry .entry-art { height: 185px; } .context-image-choices { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .dictionary-entry { transition: none; } .dictionary-entry:hover { transform: none; } }
+
+/* Phone layout fixes (Dec 2026 review): keep headings readable and the signer's controls on screen. */
+@media (max-width: 520px) { .section-heading { flex-wrap: wrap; align-items: flex-start; row-gap: 4px; } .section-heading h2 { flex: 1 1 100%; } .section-heading .journey-actions { flex: 1 1 100%; justify-content: space-between; gap: 8px; } .content-dialog .filter-tabs { margin: 12px 0; gap: 8px; } }
+@media (max-width: 760px) { .content-dialog .lesson-materials .signer-shell--portrait .signer-stage { width: min(100%, 420px, calc(50svh * .75)); } }
+
+/* Habit loop (Dec 2026): one next action, weekly practice goal */
+.next-action-detail { margin: 8px 0 0; font-size: .875rem; color: var(--muted); }
+.weekly-quest { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--mint); color: var(--green); font-size: .8125rem; font-weight: 600; }
+.weekly-quest-dots { display: inline-flex; gap: 5px; }
+.weekly-quest-dots span { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--green); }
+.weekly-quest-dots span.on { background: var(--green); }
+.next-action[data-kind='review'] { background: var(--amber-ink, #8a5a00); }

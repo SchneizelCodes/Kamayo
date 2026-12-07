@@ -27,3 +27,6 @@ export function searchDictionaryPlan(query: string, stage: number | null, suppli
   return dictionaryPlan.filter(entry => (stage === null || entry.stage === stage) && (!suppliedOnly || entry.mediaIds.length > 0) &&
     [entry.title, entry.unit, ...entry.aliases].join(' ').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q));
 }
+
+/** One display form for dictionary titles, used on cards and in the opened entry. */
+export function displayTitle(title: string) { return title.charAt(0).toUpperCase() + title.slice(1); }

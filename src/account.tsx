@@ -1,5 +1,6 @@
 "use client";
 
+import { kamayoToday } from './learning';
 import { createClient, type Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
@@ -30,7 +31,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       backend.from('learner_preferences').select('daily_goal').maybeSingle(),
     ]);
     if (c.error || x.error || r.error || prefs.error) throw new Error('Could not load account progress. Please try again.');
-    return { ...initialProgress, onboarding: true, completed: c.data.map(row => row.level_id), xp: x.data.reduce((sum, row) => sum + row.amount, 0), goal: prefs.data?.daily_goal ?? 20, completedAt: c.data[0]?.completed_at ?? null, reviewAt: r.data?.next_review ?? null };
+    return { ...initialProgress, onboarding: true, completed: c.data.map(row => row.level_id), xp: x.data.reduce((sum, row) => sum + row.amount, 0), goal: prefs.data?.daily_goal ?? 20, completedAt: c.data[0]?.completed_at ?? null, reviewAt: r.data?.next_review ?? null, practiceDays: [...new Set(c.data.filter(row => row.completed_at).map(row => kamayoToday(new Date(row.completed_at))))].sort() };
   };
   return <Context.Provider value={{ session, ready, error, refresh }}>{children}</Context.Provider>;
 }
