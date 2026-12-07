@@ -17,6 +17,9 @@ import { CountUp, MayaReaction } from './components/MayaReaction';
 import { DEMO_MODE, readReducedMotion, resetDemoData, writeReducedMotion } from './demo';
 import IntroScene, { introSeen } from './components/IntroScene';
 import WorldMap from './components/WorldMap';
+import GameShell from './components/game/GameShell';
+import { recordPractice } from './learning';
+import './game.css';
 import { duckMusic, readMusicSetting, startMusic, stopMusic, writeMusicSetting } from './music';
 
 type Page = 'Home' | 'Learn' | 'Review' | 'Dictionary' | 'Family' | 'Profile';
@@ -112,6 +115,12 @@ function App() {
   const runAction = () => action.kind === 'continue' ? (setStage(0), go('Learn'), setRequestedLesson(action.levelId)) : start();
   if (!introDone) return <IntroScene soundOn={soundOn} calm={calm} onDone={() => { setIntroDone(true); startMusic(musicOn); }}/>;
   if (account.ready && !account.session && !guest) return <AuthPage onGuest={continueAsGuest}/>;
+  // Game mode (2026-12-07): no pages after the welcome screen, one full-screen world like Interland.
+  if (DEMO_MODE || !account.session) return <>
+    <GameShell orientationDone={done} reviewDue={reviewDue} streak={streak} baseXp={progress.xp} soundOn={soundOn} toggleSound={toggleSound} musicOn={musicOn} toggleMusic={toggleMusic} calm={calm} toggleCalm={toggleCalm} dark={dark} toggleDark={() => setDark(d => !d)} onOrientation={start} onPracticed={() => setProgress(p => recordPractice(p, kamayoToday()))} onResetDemo={resetDemo} resetArmed={resetArmed}/>
+    {onboarding && <Modal onClose={() => setOnboarding(false)} title="Make a little room for learning"><Sprout small mood="calm"/><p>Choose a daily intention. You can change it any time.</p><div className="goal-options">{[10, 20, 30].map((n, i) => <button key={n} className={progress.goal === n ? 'selected' : ''} onClick={() => { setProgress({ ...progress, goal: n }); playCue('select', soundOn); }}><span>{['A gentle start', 'A steady rhythm', 'A little extra'][i]}</span><strong>{n} XP / day</strong>{progress.goal === n && <Check size={19}/>}</button>)}</div><button className="button green-button full" onClick={() => { setProgress(p => ({ ...p, onboarding: true })); setOnboarding(false); setLesson(true); }}>Begin <ArrowRight size={18}/></button></Modal>}
+    {lesson && <Lesson soundOn={soundOn} review={reviewDue} onClose={() => setLesson(false)} completed={done} onComplete={async result => { setProgress(p => p.completed.includes(1) ? (p.reviewAt && p.reviewAt <= kamayoToday() ? completeReview(p, kamayoToday(), !result?.missed) : p) : completeOrientation(p)); }}/>}
+  </>;
   return <div className={`app-shell page-${page.toLowerCase()}`}>
     <a href="#main" className="skip-link">Skip to content</a>
     <aside ref={sidebar} id="learning-navigation" className={`sidebar ${menu ? 'open' : ''}`}>

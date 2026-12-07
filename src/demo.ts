@@ -4,7 +4,7 @@
 export const DEMO_MODE = (process.env.NEXT_PUBLIC_KAMAYO_DEMO ?? 'on').trim().toLowerCase() !== 'off';
 
 /** Every key Kamayo keeps in this browser. Reset clears them so the next visitor starts fresh. */
-export const DEMO_STORAGE_KEYS = ['kamayo-preview-v1', 'kamayo-guest', 'kamayo-sound-v1', 'kamayo-motion-v1', 'kamayo-music-v1'] as const;
+export const DEMO_STORAGE_KEYS = ['kamayo-preview-v1', 'kamayo-guest', 'kamayo-sound-v1', 'kamayo-motion-v1', 'kamayo-music-v1', 'kamayo-game-v1'] as const;
 
 export function resetDemoData(storage: Pick<Storage, 'removeItem'> | null = safeLocal(), session: Pick<Storage, 'removeItem'> | null = safeSession()): void {
   for (const key of DEMO_STORAGE_KEYS) {
