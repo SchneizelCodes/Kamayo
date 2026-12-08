@@ -4,7 +4,7 @@ import React, { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-// Maya in 3D (2026-12-07): built from her clay model sheet (front, side, cheering): an egg-shaped
+// EEVEE in 3D (2026-12-07): built from her clay model sheet (front, side, cheering): an egg-shaped
 // cream body, a rust cap over the crown, mauve cheek spots, a small dark beak and bib, brown wings
 // with darker bars and a light wing bar, a dark tail and pink legs. She never signs: her moods are
 // body language only (hop, cheer with both wings up, think with a head tilt, droop, fly).
@@ -12,7 +12,28 @@ export type MayaMood = 'idle' | 'hop' | 'cheer' | 'think' | 'sad' | 'fly';
 
 const clay = (color: string, rough = 0.82) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0 });
 
-export default function Maya3D({ mood = 'idle', scale = 1 }: { mood?: MayaMood; scale?: number }) {
+import type { Wear } from '../../game/shop';
+
+/** Shop cosmetics EEVEE can wear (2026-12-08). Built from simple clay shapes like EEVEE herself. */
+export function Accessory({ id }: { id: string }) {
+  const g = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => { const o = g.current; if (!o) return; const t = clock.elapsedTime; if (id === 'balloon' || id === 'parol') { o.position.y = 1.55 + Math.sin(t * 1.6) * 0.08; o.rotation.y = Math.sin(t * 0.8) * 0.4; } if (id === 'jeepney') o.position.x = -0.75 + Math.sin(t * 2) * 0.03; });
+  if (id === 'party-hat') return <group position={[0, 0.42, -0.02]} rotation={[-0.15, 0, 0.12]}><mesh castShadow><coneGeometry args={[0.16, 0.42, 24]}/><meshStandardMaterial color="#e0603a" roughness={0.7}/></mesh><mesh position={[0, 0.23, 0]}><sphereGeometry args={[0.05, 12, 10]}/><meshStandardMaterial color="#f2d38a"/></mesh></group>;
+  if (id === 'salakot') return <group position={[0, 0.36, -0.03]} rotation={[-0.2, 0, 0]}><mesh castShadow><coneGeometry args={[0.62, 0.28, 32, 1, true]}/><meshStandardMaterial color="#d6b06f" roughness={0.9} side={THREE.DoubleSide}/></mesh><mesh position={[0, 0.15, 0]}><sphereGeometry args={[0.05, 10, 8]}/><meshStandardMaterial color="#8a5a2b"/></mesh></group>;
+  if (id === 'flower-crown') return <group position={[0, 0.3, -0.03]} rotation={[-0.25, 0, 0]}>{Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return <mesh key={i} position={[Math.cos(a) * 0.36, 0, Math.sin(a) * 0.36]}><sphereGeometry args={[0.065, 10, 8]}/><meshStandardMaterial color={i % 3 === 0 ? '#e0473f' : '#fbf6ea'} roughness={0.6}/></mesh>; })}</group>;
+  if (id === 'lei') return <group position={[0, 0.78, 0.04]} rotation={[0.35, 0, 0]}>{Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2; return <mesh key={i} position={[Math.cos(a) * 0.4, 0, Math.sin(a) * 0.4]}><sphereGeometry args={[0.05, 8, 6]}/><meshStandardMaterial color={i % 4 === 0 ? '#7cc37a' : '#fbf6ea'} roughness={0.6}/></mesh>; })}</group>;
+  if (id === 'scarf') return <group position={[0, 0.8, 0.03]} rotation={[0.3, 0, 0]}>{[0, 1, 2, 3].map(i => <mesh key={i} position={[0, -i * 0.035 + 0.05, 0]}><torusGeometry args={[0.41, 0.022, 8, 32]}/><meshStandardMaterial color={['#c4652c', '#e0a43a', '#1d6b58', '#e0603a'][i]} roughness={0.85}/></mesh>)}<mesh position={[0.2, -0.18, 0.36]} rotation={[0.2, 0, 0.3]}><boxGeometry args={[0.1, 0.26, 0.03]}/><meshStandardMaterial color="#e0a43a"/></mesh></group>;
+  if (id === 'balloon') return <group ref={g} position={[0.6, 1.55, -0.1]}><mesh><sphereGeometry args={[0.2, 20, 16]}/><meshStandardMaterial color="#7cc3e8" roughness={0.3}/></mesh><mesh position={[-0.12, -0.5, 0.02]} rotation={[0, 0, 0.35]}><cylinderGeometry args={[0.004, 0.004, 0.62, 4]}/><meshBasicMaterial color="#555"/></mesh></group>;
+  if (id === 'parol') return <group ref={g} position={[0.7, 1.55, 0]}>
+    <mesh><extrudeGeometry args={[starShape(0.24, 0.11), { depth: 0.06, bevelEnabled: false }]}/><meshStandardMaterial color="#f2b134" emissive="#f2a13a" emissiveIntensity={1.4} toneMapped={false}/></mesh>
+    {[-0.08, 0, 0.08].map((x, i) => <mesh key={i} position={[x, -0.32, 0.03]}><boxGeometry args={[0.025, 0.22, 0.01]}/><meshStandardMaterial color={['#e0603a', '#f5d27a', '#1d8a72'][i]}/></mesh>)}
+    <pointLight color="#ffc46b" intensity={1.2} distance={3}/></group>;
+  if (id === 'jeepney') return <group ref={g} position={[-0.75, 0, 0.1]} scale={0.32}><mesh position={[0, 0.45, 0]} castShadow><boxGeometry args={[1.2, 0.55, 0.6]}/><meshStandardMaterial color="#e0a43a"/></mesh><mesh position={[0, 0.82, 0]}><boxGeometry args={[1.25, 0.08, 0.66]}/><meshStandardMaterial color="#1d6b58"/></mesh><mesh position={[0.66, 0.38, 0]}><boxGeometry args={[0.25, 0.36, 0.56]}/><meshStandardMaterial color="#c4652c"/></mesh>{[-0.4, 0.45].map(x => [-0.3, 0.3].map(z => <mesh key={`${x}${z}`} position={[x, 0.14, z]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.08, 14]}/><meshStandardMaterial color="#2a2a2a"/></mesh>))}</group>;
+  return null;
+}
+function starShape(R: number, r: number) { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5; const rr = i % 2 ? r : R; const x = Math.cos(a) * rr, y = Math.sin(a) * rr; if (i) s.lineTo(x, y); else s.moveTo(x, y); } s.closePath(); return s; }
+
+export default function Maya3D({ mood = 'idle', scale = 1, wear }: { mood?: MayaMood; scale?: number; wear?: Wear }) {
   const m = useMemo(() => ({
     body: clay('#efe2c6'), belly: clay('#f6ecd8'), cap: clay('#c4652c', 0.78), cheek: clay('#8f6a6c'), beak: clay('#7d6e66', 0.6),
     bib: clay('#4f3f3c'), eye: new THREE.MeshStandardMaterial({ color: '#1d1613', roughness: 0.25 }), glint: new THREE.MeshBasicMaterial({ color: '#ffffff' }),
@@ -81,6 +102,9 @@ export default function Maya3D({ mood = 'idle', scale = 1 }: { mood?: MayaMood; 
       <mesh material={m.beak} position={[0, -0.05, 0.45]} rotation={[Math.PI / 2 + 0.25, 0, 0]}><coneGeometry args={[0.055, 0.14, 12]}/></mesh>
       <mesh material={m.bib} position={[0, -0.17, 0.4]} scale={[0.08, 0.07, 0.03]}><sphereGeometry args={[1, 12, 10]}/></mesh>
       <mesh ref={mouth} material={m.mouth} position={[0, -0.12, 0.44]} scale={0.001}><sphereGeometry args={[0.04, 12, 10]}/></mesh>
+      {wear?.hat && <Accessory id={wear.hat}/>}
     </group>
+    {wear?.neck && <Accessory id={wear.neck}/>}
+    {wear?.buddy && <Accessory id={wear.buddy}/>}
   </group>;
 }

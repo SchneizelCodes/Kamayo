@@ -1,9 +1,37 @@
-// Background music (2026-12-07). One quiet looping track from Joshua's Studio library
-// ("Pages Together", Gemini music generated on his account). It only starts after a tap,
-// because browsers block sound until the visitor interacts, and it ducks during lessons
-// so the learner can focus on the sign video.
+// Background music (2026-12-07, playlist 2026-12-08). The tracks come from Joshua's Studio music
+// library, the same beds used in the Nox and Stickman Tales videos (scripts/build-music-playlist.py).
+// Music only starts after a tap, because browsers block sound until the visitor interacts, and it
+// ducks during lessons so the learner can focus on the sign video.
+import playlist from './musicPlaylist.json';
+export type Track = { id: string; title: string; mood: string; seconds: number; source: string; file: string };
+export const TRACKS = playlist as Track[];
 export const MUSIC_STORAGE_KEY = 'kamayo-music-v1';
-const SRC = '/sfx/music-path.mp3';
+export const TRACK_STORAGE_KEY = 'kamayo-track-v1';
+export type PlayMode = 'one' | 'mood' | 'all';
+let current = TRACKS[0];
+let mode: PlayMode = 'one';
+const listeners = new Set<(t: Track) => void>();
+export function readTrack(): { track: Track; mode: PlayMode } {
+  try { const v = JSON.parse(localStorage.getItem(TRACK_STORAGE_KEY) || '{}'); const t = TRACKS.find(x => x.id === v.id); if (t) current = t; if (['one', 'mood', 'all'].includes(v.mode)) mode = v.mode; } catch { /* Optional. */ }
+  return { track: current, mode };
+}
+export function onTrackChange(fn: (t: Track) => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
+/** Pick a track (and how the playlist continues after it). Call from a tap so playback is allowed. */
+export function playTrack(id: string, enabled: boolean, playMode: PlayMode = mode): void {
+  const t = TRACKS.find(x => x.id === id); if (!t) return;
+  current = t; mode = playMode;
+  try { localStorage.setItem(TRACK_STORAGE_KEY, JSON.stringify({ id, mode })); } catch { /* Optional. */ }
+  listeners.forEach(f => f(t));
+  if (audio) { audio.pause(); audio.src = t.file; audio.loop = mode === 'one'; audio.volume = 0; }
+  startMusic(enabled);
+}
+export function nextTrack(enabled: boolean): void {
+  const pool = mode === 'mood' ? TRACKS.filter(t => t.mood === current.mood) : TRACKS;
+  const i = pool.findIndex(t => t.id === current.id);
+  playTrack(pool[(i + 1) % pool.length].id, enabled, mode === 'one' ? 'all' : mode);
+}
+export const currentTrack = () => current;
+if (typeof window !== 'undefined') readTrack();
 const FULL = 0.22;
 const DUCKED = 0.08;
 
@@ -38,7 +66,7 @@ function fadeTo(to: number, ms = 600, then?: () => void) {
 export function startMusic(enabled: boolean): void {
   if (!enabled || typeof Audio === 'undefined') return;
   try {
-    if (!audio) { audio = new Audio(SRC); audio.loop = true; audio.preload = 'auto'; audio.volume = 0; }
+    if (!audio) { audio = new Audio(current.file); audio.loop = mode === 'one'; audio.preload = 'auto'; audio.volume = 0; audio.addEventListener('ended', () => nextTrack(true)); }
     if (audio.paused) void audio.play().then(() => fadeTo(target(), 1200)).catch(() => { /* Blocked until a tap. */ });
     else fadeTo(target());
   } catch { /* Music is optional. */ }

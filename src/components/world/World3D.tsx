@@ -2,15 +2,16 @@
 
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Billboard, CameraControls, Cloud, Clouds, Environment, Html, Lightformer, PerformanceMonitor, useGLTF, useTexture, useVideoTexture } from '@react-three/drei';
+import { Billboard, CameraControls, Cloud, Clouds, Environment, Html, Lightformer, PerformanceMonitor, Sparkles as Fireflies, Stars, useGLTF, useTexture } from '@react-three/drei';
 import { Bloom, EffectComposer, N8AO, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import * as THREE from 'three';
 import { curriculum } from '../../curriculum';
 import { levels } from '../../learning';
-import { materialVideoUrl } from '../../materials';
+import { materialPosterUrl, materialVideoUrl, materialWebmUrl } from '../../materials';
 import type { Round } from '../../game/rounds';
 import Maya3D, { type MayaMood } from './Maya3D';
+import type { Wear } from '../../game/shop';
 import { Bush, Flowers, Grass, IslandBody, Rock, Tree, outline, seeded } from './Nature';
 
 /* Blender-made landmarks (scripts/blender/landmarks.py), exported as GLB and Meshopt-compressed. */
@@ -26,8 +27,8 @@ export function preloadModels() { for (const n of [...MODELS, 'library']) useGLT
 // Kamayo's 3D world, v2 (2026-12-07). One live scene, the Kamay Archipelago: five clay islands with
 // wind-swept grass, trees and a Filipino landmark each, over a sea of soft clouds. The game never
 // changes page; the camera moves between shots: a live opening (crane down through the clouds while
-// the islands rise and Maya flies in), an establishing wide on the hub, an arcing dolly into an
-// island, a two-shot of Maya and the signboard for each question, a punch-in on a right answer and
+// the islands rise and EEVEE flies in), an establishing wide on the hub, an arcing dolly into an
+// island, a two-shot of EEVEE and the signboard for each question, a punch-in on a right answer and
 // a crane up when a level is cleared. Lighting is soft sun plus a generated sky environment, with
 // ambient occlusion, gentle bloom, filmic tone mapping and a vignette on capable devices.
 
@@ -71,19 +72,60 @@ const OPENING_SECONDS = 7.2;
 const easeOutBack = (k: number) => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 
+/* ---------------- Time of day (2026-12-08) ---------------- */
+// Four looks the learner can pick (or follow the Manila clock): soft pink morning, clear afternoon,
+// golden evening and a starry night. Each sets the sky, sun or moon, lights, fog and clouds.
+export type Daytime = 'morning' | 'afternoon' | 'evening' | 'night';
+export const DAYTIME: Record<Daytime, { top: string; mid: string; bottom: string; sun: [number, number, number]; sunColor: string; sunGlow: number; hemi: [string, string, number]; key: [string, number]; fog: string; cloud: string; env: number; stars: boolean }> = {
+  morning: { top: '#9ec9e8', mid: '#f4dfe6', bottom: '#ffe6cf', sun: [-0.6, 0.12, -0.8], sunColor: '#ffd7b0', sunGlow: 1.3, hemi: ['#ffe9e0', '#a9c3a6', 0.6], key: ['#ffd9bd', 1.8], fog: '#f2e6e6', cloud: '#fff4f0', env: 0.9, stars: false },
+  afternoon: { top: '#7fc4cf', mid: '#dcefe6', bottom: '#fff1d9', sun: [0.25, 0.32, -0.92], sunColor: '#ffdb99', sunGlow: 1.6, hemi: ['#fff6e3', '#9fbf9a', 0.55], key: ['#fff0d6', 2.2], fog: '#eaf1e6', cloud: '#ffffff', env: 1, stars: false },
+  evening: { top: '#5b6fa8', mid: '#f0a27a', bottom: '#ffcf8a', sun: [0.7, 0.06, -0.7], sunColor: '#ffb066', sunGlow: 2.2, hemi: ['#ffc59a', '#7d8f87', 0.5], key: ['#ffb27a', 1.6], fog: '#f3c3a1', cloud: '#ffe0c8', env: 0.75, stars: false },
+  night: { top: '#0d1636', mid: '#24336a', bottom: '#3d3f6e', sun: [-0.3, 0.45, -0.85], sunColor: '#e8f0ff', sunGlow: 0.9, hemi: ['#5c6fb0', '#1f2a3a', 0.45], key: ['#b9c8ff', 0.75], fog: '#1c2548', cloud: '#7d87b8', env: 0.35, stars: true },
+};
+export function daytimeNow(d = new Date()): Daytime {
+  const h = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false, timeZone: 'Asia/Manila' }).format(d)) % 24;
+  return h >= 5 && h < 10 ? 'morning' : h >= 10 && h < 16 ? 'afternoon' : h >= 16 && h < 19 ? 'evening' : 'night';
+}
+
 /* ---------------- Sky ---------------- */
-function Sky() {
+function Sky({ t }: { t: Daytime }) {
+  const look = DAYTIME[t];
   const mat = useMemo(() => new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { top: { value: new THREE.Color('#7fc4cf') }, mid: { value: new THREE.Color('#dcefe6') }, bottom: { value: new THREE.Color('#fff1d9') }, sun: { value: new THREE.Vector3(0.25, 0.32, -0.92).normalize() } },
+    uniforms: { top: { value: new THREE.Color('#7fc4cf') }, mid: { value: new THREE.Color('#dcefe6') }, bottom: { value: new THREE.Color('#fff1d9') }, sun: { value: new THREE.Vector3(0.25, 0.32, -0.92).normalize() }, sunColor: { value: new THREE.Color('#ffdb99') }, glow: { value: 1.6 } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: 'uniform vec3 top; uniform vec3 mid; uniform vec3 bottom; uniform vec3 sun; varying vec3 vP; void main(){ float h = vP.y; vec3 c = h > 0.1 ? mix(mid, top, smoothstep(0.1, 0.75, h)) : mix(bottom, mid, smoothstep(-0.3, 0.1, h)); float s = max(dot(normalize(vP), sun), 0.0); c += vec3(1.0,0.86,0.6) * (pow(s, 600.0) * 1.6 + pow(s, 12.0) * 0.25); gl_FragColor = vec4(c, 1.0);\n#include <colorspace_fragment>\n}',
+    fragmentShader: 'uniform vec3 top; uniform vec3 mid; uniform vec3 bottom; uniform vec3 sun; uniform vec3 sunColor; uniform float glow; varying vec3 vP; void main(){ float h = vP.y; vec3 c = h > 0.1 ? mix(mid, top, smoothstep(0.1, 0.75, h)) : mix(bottom, mid, smoothstep(-0.3, 0.1, h)); float s = max(dot(normalize(vP), sun), 0.0); c += sunColor * (pow(s, 600.0) * glow + pow(s, 12.0) * 0.25); gl_FragColor = vec4(c, 1.0);\n#include <colorspace_fragment>\n}',
   }), []);
+  // Ease between looks so changing the time of day is a soft fade, not a cut.
+  useFrame((_, dt) => {
+    const u = mat.uniforms; const k = Math.min(1, dt * 2.5);
+    (u.top.value as THREE.Color).lerp(new THREE.Color(look.top), k); (u.mid.value as THREE.Color).lerp(new THREE.Color(look.mid), k); (u.bottom.value as THREE.Color).lerp(new THREE.Color(look.bottom), k);
+    (u.sunColor.value as THREE.Color).lerp(new THREE.Color(look.sunColor), k); (u.sun.value as THREE.Vector3).lerp(new THREE.Vector3(...look.sun).normalize(), k).normalize(); u.glow.value += (look.sunGlow - u.glow.value) * k;
+  });
   return <mesh material={mat} renderOrder={-1}><sphereGeometry args={[180, 32, 16]}/></mesh>;
+}
+/** Lights and fog follow the time of day. */
+function DayLights({ t, high }: { t: Daytime; high: boolean }) {
+  const look = DAYTIME[t]; const hemi = useRef<THREE.HemisphereLight>(null); const key = useRef<THREE.DirectionalLight>(null);
+  const { scene } = useThree();
+  useFrame((_, dt) => {
+    const k = Math.min(1, dt * 2.5);
+    if (hemi.current) { hemi.current.color.lerp(new THREE.Color(look.hemi[0]), k); hemi.current.groundColor.lerp(new THREE.Color(look.hemi[1]), k); hemi.current.intensity += (look.hemi[2] - hemi.current.intensity) * k; }
+    if (key.current) { key.current.color.lerp(new THREE.Color(look.key[0]), k); key.current.intensity += (look.key[1] - key.current.intensity) * k; }
+    if (scene.fog) (scene.fog as THREE.Fog).color.lerp(new THREE.Color(look.fog), k);
+  });
+  return <>
+    <hemisphereLight ref={hemi} args={['#fff6e3', '#9fbf9a', 0.55]}/>
+    <directionalLight ref={key} position={[14, 22, 12]} intensity={2.2} color="#fff0d6" castShadow={high}
+      shadow-mapSize={[2048, 2048]} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={16} shadow-camera-bottom={-14} shadow-camera-near={1} shadow-camera-far={70} shadow-bias={-0.0004} shadow-normalBias={0.03}/>
+    {look.stars && <><Stars radius={120} depth={40} count={2500} factor={4} saturation={0} fade speed={0.6}/>
+      <Fireflies count={60} scale={[34, 6, 22]} position={[0, 2, 1]} size={4} speed={0.3} color="#ffe9a8"/>
+      <mesh position={[-48, 62, -120]}><sphereGeometry args={[4.5, 24, 16]}/><meshBasicMaterial color="#f4f1e0" toneMapped={false}/></mesh></>}
+  </>;
 }
 
 /* ---------------- Islands ---------------- */
-function Island({ stage, done, stars, onSelect, active, dim, riseStart }: { stage: number; done: number; stars: Record<number, number>; onSelect?: () => void; active: boolean; dim: boolean; riseStart: number }) {
+function Island({ stage, done, stars, onSelect, active, dim, riseStart, locked }: { stage: number; done: number; stars: Record<number, number>; onSelect?: () => void; active: boolean; dim: boolean; riseStart: number; locked: boolean }) {
   const [x, y, z] = ISLANDS[stage];
   const group = useRef<THREE.Group>(null);
   const medal = useTexture(`/visual/medallions/stage-${stage + 1}.webp`);
@@ -108,7 +150,7 @@ function Island({ stage, done, stars, onSelect, active, dim, riseStart }: { stag
     onClick={onSelect ? e => { e.stopPropagation(); onSelect(); } : undefined}
     onPointerOver={onSelect ? e => { e.stopPropagation(); setHover(true); document.body.style.cursor = 'pointer'; } : undefined}
     onPointerOut={onSelect ? () => { setHover(false); document.body.style.cursor = ''; } : undefined}>
-    <IslandBody seed={stage + 3} R={TOP_R} grass={hover ? '#b3d89f' : GRASS[stage]}/>
+    <IslandBody seed={stage + 3} R={TOP_R} grass={locked ? (hover ? '#c9cdbf' : '#b7bcae') : hover ? '#b3d89f' : GRASS[stage]}/>
     <group position={[0, 0.27, 0]}>
       <Grass edge={edge} seed={stage * 13 + 1} count={1400} avoid={avoid}/>
       <Flowers edge={edge} seed={stage} count={26}/>
@@ -121,12 +163,12 @@ function Island({ stage, done, stars, onSelect, active, dim, riseStart }: { stag
       </mesh>; })}
     </group>
     <Billboard position={[0, 3.6, 0]}><mesh scale={1.9}><planeGeometry args={[1, 1]}/><meshBasicMaterial map={medal} transparent toneMapped={false} opacity={dim || active ? 0 : 1} depthWrite={false}/></mesh></Billboard>
-    {!dim && riseStart < 0 && <Html position={[0, -0.25, TOP_R + 0.2]} center zIndexRange={[10, 0]}><button type="button" className="w3-island-tag" onClick={onSelect}><b>{stage + 1}</b>{curriculum[stage].title}{done > 0 && <em>★ {done}/20</em>}</button></Html>}
+    {!dim && riseStart < 0 && <Html position={[0, -0.25, TOP_R + 0.2]} center zIndexRange={[10, 0]}><button type="button" data-tut={stage === 0 ? 'island' : undefined} className={`w3-island-tag ${locked ? 'locked' : ''}`} onClick={onSelect} aria-label={locked ? `${curriculum[stage].title}, locked. Clear the island before it first.` : undefined}><b>{locked ? '🔒' : stage + 1}</b>{curriculum[stage].title}{!locked && done > 0 && <em>★ {done}/20</em>}</button></Html>}
   </group>;
 }
 
-/* ---------------- Maya: 3D, hopping on arcs, dust when she lands ---------------- */
-function MayaActor({ mood, target, hopKey, from, size = 1.05 }: { mood: MayaMood; target: THREE.Vector3; hopKey: number; from?: THREE.Vector3; size?: number }) {
+/* ---------------- EEVEE: 3D, hopping on arcs, dust when she lands ---------------- */
+function MayaActor({ mood, target, hopKey, from, size = 1.05, wear }: { mood: MayaMood; target: THREE.Vector3; hopKey: number; from?: THREE.Vector3; size?: number; wear?: Wear }) {
   const ref = useRef<THREE.Group>(null); const body = useRef<THREE.Group>(null);
   const a = useRef((from ?? target).clone()); const b = useRef(target.clone()); const t0 = useRef(-1); const dur = useRef(0.55);
   const dust = useRef<THREE.Group>(null); const dustAt = useRef(-10);
@@ -150,7 +192,7 @@ function MayaActor({ mood, target, hopKey, from, size = 1.05 }: { mood: MayaMood
   });
   return <>
     <group ref={ref} position={(from ?? target).toArray()}>
-      <group ref={body}><Maya3D mood={mood} scale={size}/></group>
+      <group ref={body}><Maya3D mood={mood} scale={size} wear={wear}/></group>
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.45, 24]}/><meshBasicMaterial color="#2a3a2a" transparent opacity={0.16} depthWrite={false}/></mesh>
     </group>
     <group ref={dust} visible={false}>{Array.from({ length: 7 }, (_, i) => { const a2 = (i / 7) * Math.PI * 2; return <mesh key={i} position={[Math.cos(a2) * 0.35, 0.05, Math.sin(a2) * 0.35]} scale={0.12}><sphereGeometry args={[1, 8, 6]}/><meshBasicMaterial color="#fff6e6" transparent opacity={0.5} depthWrite={false}/></mesh>; })}</group>
@@ -186,9 +228,21 @@ function Frame({ w, h, children, at }: { w: number; h: number; children: React.R
     {children}
   </group>;
 }
+// The signer clip is a real <video> placed in the scene with a CSS 3D transform, not a WebGL
+// texture: the browser draws it at full resolution, so it stays sharp (the texture was being
+// shrunk without mipmaps and run through ambient occlusion, which left blur and stripes), and it
+// no longer suspends the whole scene while it loads (the old cause of a blank world mid-level).
+// 300 css px × distanceFactor 2 / 400 = 1.5 world units, the frame's width.
 function SignerWindow({ clipId, at }: { clipId: string; at: THREE.Vector3 }) {
-  const tex = useVideoTexture(materialVideoUrl(clipId), { muted: true, loop: true, start: true, crossOrigin: 'anonymous', playsInline: true });
-  return <Frame w={1.5} h={2.0} at={at}><mesh><planeGeometry args={[1.5, 2.0]}/><meshBasicMaterial map={tex} toneMapped={false}/></mesh><Html position={[0, -1.32, 0.05]} center className="w3-chip">Team signer · FSL review pending</Html></Frame>;
+  const webm = materialWebmUrl(clipId);
+  return <Frame w={1.5} h={2.0} at={at}>
+    <Html transform distanceFactor={2} position={[0, 0, 0.012]} zIndexRange={[12, 6]} className="w3-signer" pointerEvents="none">
+      <video key={clipId} width={300} height={400} autoPlay muted loop playsInline preload="auto" poster={materialPosterUrl(clipId)} disablePictureInPicture>
+        <source src={materialVideoUrl(clipId)} type="video/mp4"/>{webm && <source src={webm} type="video/webm"/>}
+      </video>
+    </Html>
+    <Html position={[0, -1.32, 0.05]} center className="w3-chip">Team signer · FSL review pending</Html>
+  </Frame>;
 }
 function PictureBoard({ url, at }: { url: string; at: THREE.Vector3 }) {
   const tex = useTexture(url); const img = tex.image as HTMLImageElement | undefined; const a = img ? img.width / img.height : 1.3; const h = 1.9;
@@ -259,6 +313,8 @@ function Director({ shot, punch, shake, calm, openingStart }: { shot: Shot; punc
 }
 
 /* ---------------- The whole world ---------------- */
+// The canvas is opaque (alpha: false): soft cloud sprites otherwise lowered the canvas alpha and let
+// the page background show through as pale blobs, most visibly at night on the low-quality path.
 export interface WorldProps {
   shot: Shot; calm: boolean; stars: Record<number, number>; doneByStage: number[];
   mayaAt: THREE.Vector3; mayaPose: Pose; hopKey: number; confetti: number; punch: number; shake: number; openingStart: number;
@@ -266,24 +322,32 @@ export interface WorldProps {
   round: Round | null; answerStates: ('idle' | 'picked' | 'right' | 'wrong' | 'reveal')[]; onAnswer: (i: number) => void;
   nextLevel: number; mayaBubble?: React.ReactNode; quality: 'high' | 'low'; onQuality: (q: 'high' | 'low') => void;
   onLibrary: () => void; paused: boolean; desktopEffects: boolean; narrow: boolean;
+  daytime: Daytime; islandOpen: boolean[]; levelOpen: (id: number) => boolean; reviewCount: number; wear: Wear;
 }
-function Stones({ stage, nextLevel, onStone, stars }: { stage: number; nextLevel: number; onStone: (l: number) => void; stars: Record<number, number> }) {
+function Stones({ stage, nextLevel, onStone, stars, open }: { stage: number; nextLevel: number; onStone: (l: number) => void; stars: Record<number, number>; open: (id: number) => boolean }) {
   return <>{Array.from({ length: 20 }, (_, n) => {
     const id = stage * 20 + n + 1; const p = stonePos(stage, n); const lv = levels.find(l => l.id === id)!; const s = stars[id] ?? 0;
     return <Html key={id} position={[p.x, p.y + 0.38, p.z]} center zIndexRange={[15, 5]}>
-      <button type="button" className={`w3-stone ${s ? 'done' : ''} ${id === nextLevel ? 'next' : ''} ${lv.checkpoint ? 'check' : ''}`} onClick={() => onStone(id)} aria-label={`Level ${id}: ${lv.title}${s ? `, ${s} stars` : ''}`} title={lv.title}>{s ? '★' : lv.checkpoint ? '✦' : id}</button>
+      <button type="button" className={`w3-stone ${s ? 'done' : ''} ${id === nextLevel ? 'next' : ''} ${lv.checkpoint ? 'check' : ''} ${open(id) ? '' : 'locked'}`} onClick={() => onStone(id)} aria-label={`Level ${id}: ${lv.title}${s ? `, ${s} stars` : open(id) ? '' : ', locked'}`} title={open(id) ? lv.title : 'Clear the level before this one first'}>{s ? '★' : !open(id) ? '🔒' : lv.checkpoint ? '✦' : id}</button>
     </Html>;
   })}</>;
 }
-function LibraryIslet({ onOpen, label }: { onOpen: () => void; label: boolean }) {
+function LibraryIslet({ onOpen, label }: { onOpen: () => void; label: number | false }) {
   const g = useRef<THREE.Group>(null);
   useFrame(({ clock }) => { if (g.current) g.current.position.y = LIBRARY[1] + Math.sin(clock.elapsedTime * 0.8 + 2) * 0.1; });
   return <group ref={g} position={LIBRARY} onClick={e => { e.stopPropagation(); onOpen(); }} onPointerOver={() => { document.body.style.cursor = 'pointer'; }} onPointerOut={() => { document.body.style.cursor = ''; }}>
     <mesh receiveShadow castShadow><cylinderGeometry args={[1.35, 1.15, 0.32, 10]}/><meshStandardMaterial color="#9cc48a" roughness={0.85}/></mesh>
     <mesh position={[0, -0.9, 0]} castShadow><coneGeometry args={[1.2, 1.6, 10]}/><meshStandardMaterial color="#b98a68" roughness={0.95} flatShading/></mesh>
     <group position={[0, 0.16, 0]} rotation={[0, 0.5, 0]}><Model name="library" scale={1.05}/></group>
-    {label && <Html position={[0, -0.35, 1.45]} center zIndexRange={[10, 0]}><button type="button" className="w3-island-tag" onClick={onOpen}><b>📖</b>Sign book</button></Html>}
+    {label && <Html position={[0, -0.35, 1.45]} center zIndexRange={[10, 0]}><button type="button" className="w3-island-tag" onClick={onOpen} data-tut="review"><b>🎬</b>Review grove{label > 0 && <em className="due">{label} to review</em>}</button></Html>}
   </group>;
+}
+/** Fiesta flags strung between the islands over the hub (Tiangge decor). */
+function FiestaFlags() {
+  const cols = ['#e0603a', '#f2b134', '#1d8a72', '#7cc3e8', '#fbf6ea'];
+  return <>{[[-13, -6.5], [-6.5, 0], [0, 6.5], [6.5, 13]].map(([a, b], k) => { const A = ISLANDS[ISLANDS.findIndex(v => v[0] === a)], B = ISLANDS[ISLANDS.findIndex(v => v[0] === b)];
+    return Array.from({ length: 14 }, (_, i) => { const u = (i + 0.5) / 14; const x = A[0] + (B[0] - A[0]) * u, z = A[2] + (B[2] - A[2]) * u, y = A[1] + (B[1] - A[1]) * u + 4.2 - Math.sin(u * Math.PI) * 1.1;
+      return <mesh key={`${k}-${i}`} position={[x, y, z]} rotation={[0, Math.atan2(B[0] - A[0], B[2] - A[2]) + Math.PI / 2, Math.PI]}><coneGeometry args={[0.22, 0.45, 3]}/><meshStandardMaterial color={cols[(i + k) % 5]} side={THREE.DoubleSide}/></mesh>; }); })}</>;
 }
 /** The island's medallion rises and spins above it when a unit or island is cleared. */
 function Badge({ stage }: { stage: number }) {
@@ -300,31 +364,29 @@ function Scene(p: WorldProps) {
   const st = focusStage >= 0 ? stagePoints(focusStage, p.narrow) : null; const r = p.round; const high = p.quality === 'high';
   const rise = p.shot.kind === 'opening' ? p.openingStart : -1;
   return <>
-    <Sky/>
-    <fog attach="fog" args={['#eaf1e6', 45, 140]}/>
-    <hemisphereLight args={['#fff6e3', '#9fbf9a', 0.55]}/>
-    <directionalLight position={[14, 22, 12]} intensity={2.2} color="#fff0d6" castShadow={high}
-      shadow-mapSize={[2048, 2048]} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={16} shadow-camera-bottom={-14} shadow-camera-near={1} shadow-camera-far={70} shadow-bias={-0.0004} shadow-normalBias={0.03}/>
-    <Environment resolution={64} frames={1}>
-      <Lightformer intensity={1.4} color="#cfeef0" position={[0, 8, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]}/>
-      <Lightformer intensity={1.1} color="#ffe2b8" position={[10, 3, -6]} scale={[10, 5, 1]}/>
-      <Lightformer intensity={0.6} color="#d9ead0" position={[-10, -2, 4]} scale={[10, 5, 1]}/>
+    <Sky t={p.daytime}/>
+    <fog attach="fog" args={[DAYTIME[p.daytime].fog, 45, 140]}/>
+    <DayLights t={p.daytime} high={high}/>
+    <Environment key={p.daytime} resolution={64} frames={1} environmentIntensity={DAYTIME[p.daytime].env}>
+      <Lightformer intensity={1.4} color={DAYTIME[p.daytime].top} position={[0, 8, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]}/>
+      <Lightformer intensity={1.1} color={DAYTIME[p.daytime].sunColor} position={[10, 3, -6]} scale={[10, 5, 1]}/>
+      <Lightformer intensity={0.6} color={DAYTIME[p.daytime].hemi[1]} position={[-10, -2, 4]} scale={[10, 5, 1]}/>
     </Environment>
     {/* sea of clouds below, puffs around */}
-    <Clouds texture="/world/cloud.png" limit={high ? 260 : 140} frustumCulled={false} material={THREE.MeshBasicMaterial}>
-      <Cloud seed={1} segments={high ? 70 : 40} bounds={[70, 2, 40]} volume={26} position={[0, -9, -6]} color="#ffffff" fade={80} speed={0.08} opacity={0.9}/>
-      <Cloud seed={2} segments={20} bounds={[10, 3, 3]} volume={9} position={[-30, 7, -34]} color="#ffffff" speed={0.12}/>
-      <Cloud seed={3} segments={20} bounds={[12, 3, 3]} volume={10} position={[28, 10, -44]} color="#ffffff" speed={0.1}/>
-      <Cloud seed={4} segments={16} bounds={[8, 2, 3]} volume={7} position={[-6, 15, -50]} color="#fff8ee" speed={0.14}/>
-      {p.shot.kind === 'opening' && <Cloud seed={5} segments={30} bounds={[18, 4, 8]} volume={14} position={[2, 20, 40]} color="#ffffff" speed={0.2}/>}
+    <Clouds key={p.daytime} texture="/world/cloud.png" limit={high ? 260 : 140} frustumCulled={false} material={THREE.MeshBasicMaterial}>
+      <Cloud seed={1} segments={high ? 70 : 40} bounds={[70, 2, 40]} volume={26} position={[0, -9, -6]} color={DAYTIME[p.daytime].cloud} fade={80} speed={0.08} opacity={0.9}/>
+      <Cloud seed={2} segments={20} bounds={[10, 3, 3]} volume={9} position={[-30, 7, -34]} color={DAYTIME[p.daytime].cloud} speed={0.12}/>
+      <Cloud seed={3} segments={20} bounds={[12, 3, 3]} volume={10} position={[28, 10, -44]} color={DAYTIME[p.daytime].cloud} speed={0.1}/>
+      <Cloud seed={4} segments={16} bounds={[8, 2, 3]} volume={7} position={[-6, 15, -50]} color={DAYTIME[p.daytime].cloud} speed={0.14}/>
+      {p.shot.kind === 'opening' && <Cloud seed={5} segments={30} bounds={[18, 4, 8]} volume={14} position={[2, 20, 40]} color={DAYTIME[p.daytime].cloud} speed={0.2}/>}
     </Clouds>
-    {ISLANDS.map((_, i) => <Island key={i} stage={i} done={p.doneByStage[i] ?? 0} stars={p.stars} active={focusStage === i} dim={p.shot.kind === 'level'} riseStart={rise}
+    {ISLANDS.map((_, i) => <Island key={i} stage={i} locked={!p.islandOpen[i]} done={p.doneByStage[i] ?? 0} stars={p.stars} active={focusStage === i} dim={p.shot.kind === 'level'} riseStart={rise}
       onSelect={p.shot.kind === 'hub' || (p.shot.kind === 'island' && p.shot.stage !== i) ? () => p.onIsland(i) : undefined}/>)}
-    {p.shot.kind === 'island' && <Stones stage={p.shot.stage} nextLevel={p.nextLevel} onStone={p.onStone} stars={p.stars}/>}
+    {p.shot.kind === 'island' && <Stones stage={p.shot.stage} nextLevel={p.nextLevel} onStone={p.onStone} stars={p.stars} open={p.levelOpen}/>}
     {p.shot.kind === 'level' && st && <>
       <mesh position={[st.start.x, st.start.y - 0.12, st.start.z]} receiveShadow castShadow><cylinderGeometry args={[0.8, 0.6, 0.3, 7]}/><meshStandardMaterial color="#ece5d3" roughness={0.7}/></mesh>
       {r?.kind === 'clip' && <SignerWindow key={r.clipId} clipId={r.clipId} at={st.board}/>}
-      {r?.kind === 'picture' && <PictureBoard key={r.imageUrl} url={r.imageUrl} at={st.board}/>}
+      {r?.kind === 'picture' && <Suspense fallback={null}><PictureBoard key={r.imageUrl} url={r.imageUrl} at={st.board}/></Suspense>}
       {r?.kind === 'word' && <WordBoard word={r.word} at={st.board}/>}
       {r && (r.kind === 'pick-picture'
         ? r.images.map((im, i) => <AnswerStone key={im.id} at={st.answers[i]} image={im.url} label={im.alt} index={i} state={p.answerStates[i] ?? 'idle'} onPick={() => p.onAnswer(i)}/>)
@@ -335,9 +397,10 @@ function Scene(p: WorldProps) {
       <mesh receiveShadow castShadow><cylinderGeometry args={[1.1, 0.95, 0.32, 9]}/><meshStandardMaterial color="#9cc48a" roughness={0.85}/></mesh>
       <mesh position={[0, -0.75, 0]} castShadow><coneGeometry args={[1.0, 1.3, 9]}/><meshStandardMaterial color="#b98a68" roughness={0.95} flatShading/></mesh>
     </group>}
-    {(p.shot.kind === 'hub' || p.shot.kind === 'library') && <LibraryIslet onOpen={p.onLibrary} label={p.shot.kind === 'hub'}/>}
+    {(p.shot.kind === 'hub' || p.shot.kind === 'library') && <LibraryIslet onOpen={p.onLibrary} label={p.shot.kind === 'hub' ? p.reviewCount : false}/>}
     {p.shot.kind === 'celebrate' && <Badge stage={p.shot.stage}/>}
-    <MayaActor mood={p.mayaPose} target={p.mayaAt} hopKey={p.hopKey} from={new THREE.Vector3(16, 10, 18)} size={p.shot.kind === 'island' || p.shot.kind === 'celebrate' ? 0.72 : 1.05}/>
+    <MayaActor mood={p.mayaPose} target={p.mayaAt} hopKey={p.hopKey} from={new THREE.Vector3(16, 10, 18)} size={p.shot.kind === 'island' || p.shot.kind === 'celebrate' ? 0.72 : 1.05} wear={p.wear}/>
+    {p.wear.world === 'banderitas' && <FiestaFlags/>}
     {p.mayaBubble && (p.shot.kind === 'hub') && <Html position={[p.mayaAt.x, p.mayaAt.y + 2.0, p.mayaAt.z]} center zIndexRange={[25, 15]}>{p.mayaBubble}</Html>}
     <Confetti at={p.mayaAt} fire={p.confetti}/>
     <Director shot={p.shot} punch={p.punch} shake={p.shake} calm={p.calm} openingStart={p.openingStart}/>
@@ -353,7 +416,7 @@ function Scene(p: WorldProps) {
 export default function World3D(p: WorldProps) {
   const high = p.quality === 'high';
   return <Canvas className="w3-canvas" frameloop={p.paused ? 'demand' : 'always'} shadows={high} dpr={high ? [1, p.desktopEffects ? 1.75 : 1.4] : [0.75, 1]} camera={{ fov: 42, near: 0.1, far: 420, position: [6, 46, 62] }}
-    gl={{ antialias: !high, powerPreference: 'high-performance', toneMapping: high ? THREE.NoToneMapping : THREE.NeutralToneMapping }}>
+    gl={{ antialias: !high, alpha: false, powerPreference: 'high-performance', toneMapping: high ? THREE.NoToneMapping : THREE.NeutralToneMapping }}>
     <Suspense fallback={null}><Scene {...p}/></Suspense>
   </Canvas>;
 }

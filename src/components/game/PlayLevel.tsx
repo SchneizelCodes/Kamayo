@@ -8,7 +8,7 @@ import { playCue } from '../../sound';
 import { CountUp, MayaReaction } from '../MayaReaction';
 
 // One level as a game (2026-12-07), in the spirit of Interland's lands: a question card over the
-// island, big answer tiles, a round check button, a score in the corner and Maya reacting. A miss
+// island, big answer tiles, a round check button, a score in the corner and EEVEE reacting. A miss
 // gets one more try for half points; a second miss shows the answer and moves on.
 type Phase = { kind: 'ask' } | { kind: 'right'; firstTry: boolean } | { kind: 'wrong'; final: boolean } | { kind: 'done' };
 

@@ -5,7 +5,7 @@ import { ArrowRight, Check, Play } from 'lucide-react';
 import { stages } from '../learning';
 
 // Island world map (2026-12-07). The home screen is the last shot of the opening scene: five floating
-// stage islands rendered in Blender EEVEE, with Maya in front. Each island is a button. Tapping one
+// stage islands rendered in Blender EEVEE, with EEVEE in front. Each island is a button. Tapping one
 // zooms the camera toward it, then opens that stage. Positions come from Blender's camera projection
 // of each island (scene_proj.py), so the buttons sit exactly on the art in both layouts.
 const SPOTS = {
@@ -53,6 +53,6 @@ export default function WorldMap({ action, onIsland, onMaya, completedByStage, p
       <div className="wm-layout wm-layout--tall">{spots('tall')}</div>
       <span className="wm-cloud wm-cloud--a" aria-hidden="true"/><span className="wm-cloud wm-cloud--b" aria-hidden="true"/>
     </div>
-    <div className="wm-caption"><div><span className="eyebrow">CHOOSE AN ISLAND</span><p>Five islands, one hundred levels. Tap an island to explore it, or tap Maya to pick up where you left off.</p></div><button type="button" className="button dark-button next-action" data-kind={action.kind} onClick={onMaya}>{action.label}<ArrowRight size={18}/></button></div>
+    <div className="wm-caption"><div><span className="eyebrow">CHOOSE AN ISLAND</span><p>Five islands, one hundred levels. Tap an island to explore it, or tap EEVEE to pick up where you left off.</p></div><button type="button" className="button dark-button next-action" data-kind={action.kind} onClick={onMaya}>{action.label}<ArrowRight size={18}/></button></div>
   </section>;
 }

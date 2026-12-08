@@ -5,7 +5,7 @@ import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Flame, Gem, Lock
 import { curriculum } from '../../curriculum';
 import { levels } from '../../learning';
 import { DEMO_MODE } from '../../demo';
-import { finishLevel, readGame, stageStars, writeGame, type GameState } from '../../game/state';
+import { finishLevel, readGame, stageStars, writeGame, type GameState, parseGame } from '../../game/state';
 import { playCue } from '../../sound';
 import { SignDictionary } from '../SignDictionary';
 import PlayLevel from './PlayLevel';
@@ -39,7 +39,7 @@ export default function GameShell(p: GameShellProps) {
   const layout = tall ? 'tall' : 'wide';
   const [screen, setScreen] = useState<Screen>({ kind: 'world' });
   const [sheet, setSheet] = useState<Sheet>(null);
-  const [game, setGame] = useState<GameState>(() => typeof window === 'undefined' ? { stars: {}, xp: 0, seenStory: [] } : readGame());
+  const [game, setGame] = useState<GameState>(() => typeof window === 'undefined' ? parseGame(null) : readGame());
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const [story, setStory] = useState<number | null>(null);
   const [toast, setToast] = useState('');
@@ -168,7 +168,7 @@ export default function GameShell(p: GameShellProps) {
           <h2><Settings size={22}/> Settings</h2>
           <div className="g-statrow"><div><Gem size={20}/><b>{xp}</b><span>XP</span></div><div><Check size={20}/><b>{cleared}/100</b><span>Levels</span></div><div><Flame size={20}/><b>{p.streak}</b><span>Day streak</span></div></div>
           {[
-            ['Sound effects', 'Taps, chimes and Maya’s reactions.', p.soundOn, p.toggleSound, <Volume2 key="i" size={18}/>],
+            ['Sound effects', 'Taps, chimes and EEVEE’s reactions.', p.soundOn, p.toggleSound, <Volume2 key="i" size={18}/>],
             ['Music', 'A quiet track that softens during lessons.', p.musicOn, p.toggleMusic, <Music2 key="i" size={18}/>],
             ['Calm motion', 'Turns off zooms, bounces and confetti.', p.calm, p.toggleCalm, <Sparkles key="i" size={18}/>],
             ['Evening mode', 'A softer palette for your screen.', p.dark, p.toggleDark, <Moon key="i" size={18}/>],

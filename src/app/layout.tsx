@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import '../styles.css';
 
 export const metadata: Metadata = {
-  title: 'Kamayo · Learn to connect',
+  title: 'Kamayo · Learn Filipino Sign Language (FSL) through play',
   description:
-    'Kamayo — your Filipino Sign Language learning journey. Learn, practice, and connect, one small step at a time.',
+    'Kamayo is a free 3D game for learning Filipino Sign Language (FSL): five islands, 100 levels and real signer videos.',
   icons: {
     icon: '/visual/maya/logo-circle.webp',
   },

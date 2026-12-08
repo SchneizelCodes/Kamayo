@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 
-// Maya reacts after an answer is checked (2026-12-07). She celebrates when you get it right, thinks it
-// over with you when you miss, and throws confetti when a lesson is done. Maya never signs: her reactions
+// EEVEE reacts after an answer is checked (2026-12-07). She celebrates when you get it right, thinks it
+// over with you when you miss, and throws confetti when a lesson is done. EEVEE never signs: her reactions
 // are poses and body language only, so the mascot never shows a handshape that hasn't been reviewed.
 // Motion is transform/opacity only and switches off with reduced motion.
 export type MayaMood = 'correct' | 'retry' | 'complete';
